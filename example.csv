@@ -1,0 +1,7 @@
+split,raw,expected
+train,"  Dock_02 ",dock.02
+train,SKY_14,sky.14
+train,Beam_8,beam.8
+train," East_12",east.12
+dev," Bay_51 ",bay.51
+dev,Field_3,field.3

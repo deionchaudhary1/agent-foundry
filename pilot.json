@@ -1,0 +1,307 @@
+{
+  "seed": 42,
+  "baseline": [
+    "trim",
+    "lower"
+  ],
+  "attempts": [
+    {
+      "parent": [
+        "trim",
+        "lower"
+      ],
+      "candidate": [
+        "drop_tag",
+        "drop_domain",
+        "collapse_dots",
+        "remove_digits",
+        "lower",
+        "trim"
+      ],
+      "accepted": false,
+      "dev_correct": 0,
+      "dev_n": 24,
+      "seconds": 3.4464387499028817,
+      "tokens": 39,
+      "prompt_tokens": 554
+    },
+    {
+      "parent": [
+        "trim",
+        "lower"
+      ],
+      "candidate": [
+        "drop_domain",
+        "drop_tag",
+        "collapse_dots",
+        "remove_digits",
+        "lower",
+        "trim"
+      ],
+      "accepted": false,
+      "dev_correct": 0,
+      "dev_n": 24,
+      "seconds": 2.1855770830297843,
+      "tokens": 39,
+      "prompt_tokens": 577
+    },
+    {
+      "parent": [
+        "trim",
+        "lower"
+      ],
+      "candidate": [
+        "drop_tag",
+        "drop_domain",
+        "collapse_dots",
+        "remove_digits",
+        "lower",
+        "trim"
+      ],
+      "accepted": false,
+      "dev_correct": 0,
+      "dev_n": 24,
+      "seconds": 2.1851435840362683,
+      "tokens": 39,
+      "prompt_tokens": 601
+    },
+    {
+      "parent": [
+        "trim",
+        "lower"
+      ],
+      "candidate": [
+        "drop_tag",
+        "drop_domain",
+        "collapse_dots",
+        "remove_digits",
+        "lower",
+        "trim"
+      ],
+      "accepted": false,
+      "dev_correct": 0,
+      "dev_n": 24,
+      "seconds": 2.2808878750074655,
+      "tokens": 39,
+      "prompt_tokens": 612
+    }
+  ],
+  "selected": [
+    "trim",
+    "lower"
+  ],
+  "test_before": {
+    "correct": 4,
+    "n": 24,
+    "failures": [
+      {
+        "raw": "  Eli-East3@example.test ",
+        "got": "eli-east3@example.test",
+        "want": "eli.east3"
+      },
+      {
+        "raw": "Aria__Desk4@example.test",
+        "got": "aria__desk4@example.test",
+        "want": "aria.desk4"
+      },
+      {
+        "raw": "  Aria-Desk4@example.test ",
+        "got": "aria-desk4@example.test",
+        "want": "aria.desk4"
+      },
+      {
+        "raw": "  Kit_Lab0+trial@example.test ",
+        "got": "kit_lab0+trial@example.test",
+        "want": "kit.lab0"
+      },
+      {
+        "raw": "Bo__Lab9@example.test",
+        "got": "bo__lab9@example.test",
+        "want": "bo.lab9"
+      },
+      {
+        "raw": "  Bo-Desk3@example.test ",
+        "got": "bo-desk3@example.test",
+        "want": "bo.desk3"
+      },
+      {
+        "raw": "  Aria..Dev3+trial ",
+        "got": "aria..dev3+trial",
+        "want": "aria.dev3"
+      },
+      {
+        "raw": "  Eli-.Dev1+trial@example.test ",
+        "got": "eli-.dev1+trial@example.test",
+        "want": "eli.dev1"
+      },
+      {
+        "raw": "  Bo_Dev1+trial@example.test ",
+        "got": "bo_dev1+trial@example.test",
+        "want": "bo.dev1"
+      },
+      {
+        "raw": "  Aria-.Dev5+trial@example.test ",
+        "got": "aria-.dev5+trial@example.test",
+        "want": "aria.dev5"
+      },
+      {
+        "raw": "  Eli_Lab5+trial@example.test ",
+        "got": "eli_lab5+trial@example.test",
+        "want": "eli.lab5"
+      },
+      {
+        "raw": "  Eli..Lab3+trial ",
+        "got": "eli..lab3+trial",
+        "want": "eli.lab3"
+      },
+      {
+        "raw": "  Kit-.Desk4+trial@example.test ",
+        "got": "kit-.desk4+trial@example.test",
+        "want": "kit.desk4"
+      },
+      {
+        "raw": "  Kit-Desk1@example.test ",
+        "got": "kit-desk1@example.test",
+        "want": "kit.desk1"
+      },
+      {
+        "raw": "  Aria_Dev8+trial@example.test ",
+        "got": "aria_dev8+trial@example.test",
+        "want": "aria.dev8"
+      },
+      {
+        "raw": "Kit__Lab8@example.test",
+        "got": "kit__lab8@example.test",
+        "want": "kit.lab8"
+      },
+      {
+        "raw": "Eli__Lab1@example.test",
+        "got": "eli__lab1@example.test",
+        "want": "eli.lab1"
+      },
+      {
+        "raw": "  Bo-.Desk9+trial@example.test ",
+        "got": "bo-.desk9+trial@example.test",
+        "want": "bo.desk9"
+      },
+      {
+        "raw": "  Bo..Lab5+trial ",
+        "got": "bo..lab5+trial",
+        "want": "bo.lab5"
+      },
+      {
+        "raw": "  Kit..Lab5+trial ",
+        "got": "kit..lab5+trial",
+        "want": "kit.lab5"
+      }
+    ]
+  },
+  "test_after": {
+    "correct": 4,
+    "n": 24,
+    "failures": [
+      {
+        "raw": "  Eli-East3@example.test ",
+        "got": "eli-east3@example.test",
+        "want": "eli.east3"
+      },
+      {
+        "raw": "Aria__Desk4@example.test",
+        "got": "aria__desk4@example.test",
+        "want": "aria.desk4"
+      },
+      {
+        "raw": "  Aria-Desk4@example.test ",
+        "got": "aria-desk4@example.test",
+        "want": "aria.desk4"
+      },
+      {
+        "raw": "  Kit_Lab0+trial@example.test ",
+        "got": "kit_lab0+trial@example.test",
+        "want": "kit.lab0"
+      },
+      {
+        "raw": "Bo__Lab9@example.test",
+        "got": "bo__lab9@example.test",
+        "want": "bo.lab9"
+      },
+      {
+        "raw": "  Bo-Desk3@example.test ",
+        "got": "bo-desk3@example.test",
+        "want": "bo.desk3"
+      },
+      {
+        "raw": "  Aria..Dev3+trial ",
+        "got": "aria..dev3+trial",
+        "want": "aria.dev3"
+      },
+      {
+        "raw": "  Eli-.Dev1+trial@example.test ",
+        "got": "eli-.dev1+trial@example.test",
+        "want": "eli.dev1"
+      },
+      {
+        "raw": "  Bo_Dev1+trial@example.test ",
+        "got": "bo_dev1+trial@example.test",
+        "want": "bo.dev1"
+      },
+      {
+        "raw": "  Aria-.Dev5+trial@example.test ",
+        "got": "aria-.dev5+trial@example.test",
+        "want": "aria.dev5"
+      },
+      {
+        "raw": "  Eli_Lab5+trial@example.test ",
+        "got": "eli_lab5+trial@example.test",
+        "want": "eli.lab5"
+      },
+      {
+        "raw": "  Eli..Lab3+trial ",
+        "got": "eli..lab3+trial",
+        "want": "eli.lab3"
+      },
+      {
+        "raw": "  Kit-.Desk4+trial@example.test ",
+        "got": "kit-.desk4+trial@example.test",
+        "want": "kit.desk4"
+      },
+      {
+        "raw": "  Kit-Desk1@example.test ",
+        "got": "kit-desk1@example.test",
+        "want": "kit.desk1"
+      },
+      {
+        "raw": "  Aria_Dev8+trial@example.test ",
+        "got": "aria_dev8+trial@example.test",
+        "want": "aria.dev8"
+      },
+      {
+        "raw": "Kit__Lab8@example.test",
+        "got": "kit__lab8@example.test",
+        "want": "kit.lab8"
+      },
+      {
+        "raw": "Eli__Lab1@example.test",
+        "got": "eli__lab1@example.test",
+        "want": "eli.lab1"
+      },
+      {
+        "raw": "  Bo-.Desk9+trial@example.test ",
+        "got": "bo-.desk9+trial@example.test",
+        "want": "bo.desk9"
+      },
+      {
+        "raw": "  Bo..Lab5+trial ",
+        "got": "bo..lab5+trial",
+        "want": "bo.lab5"
+      },
+      {
+        "raw": "  Kit..Lab5+trial ",
+        "got": "kit..lab5+trial",
+        "want": "kit.lab5"
+      }
+    ]
+  },
+  "model": "llama3.1:8b",
+  "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e"
+}

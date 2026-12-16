@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+*.sqlite*
+run.json
+*-run.json
+plans/
+changes/
+.DS_Store
+.env
+.env.*

@@ -1,0 +1,2044 @@
+{
+  "model": "llama3.1:8b",
+  "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+  "budget": 256,
+  "records": [
+    {
+      "task": "mail",
+      "seed": 113,
+      "attempts": [
+        {
+          "plan": [
+            "lower",
+            "drop_domain",
+            "drop_tag",
+            "underscore_to_dot",
+            "collapse_dots",
+            "squeeze_spaces"
+          ],
+          "correct": 12,
+          "accepted": true,
+          "seconds": 6.485206083976664,
+          "tokens": 41,
+          "prompt_tokens": 583
+        },
+        {
+          "plan": [
+            "lower",
+            "drop_domain",
+            "drop_tag",
+            "underscore_to_dot",
+            "collapse_dots",
+            "squeeze_spaces"
+          ],
+          "correct": 12,
+          "accepted": false,
+          "seconds": 1.4491434170631692,
+          "tokens": 41,
+          "prompt_tokens": 353
+        }
+      ],
+      "runs": {
+        "fixed": {
+          "selected": [
+            "trim",
+            "lower"
+          ],
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Dyzsr-._Map33+opt@post.test",
+            "got": "dyzsr-._map33+opt@post.test",
+            "want": "dyzsr.map33"
+          }
+        },
+        "model": {
+          "selected": [
+            "lower",
+            "drop_domain",
+            "drop_tag",
+            "underscore_to_dot",
+            "collapse_dots",
+            "squeeze_spaces"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "lower",
+                "drop_domain",
+                "drop_tag",
+                "underscore_to_dot",
+                "collapse_dots",
+                "squeeze_spaces"
+              ],
+              "correct": 12,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "lower",
+                "drop_domain",
+                "drop_tag",
+                "underscore_to_dot",
+                "collapse_dots",
+                "squeeze_spaces"
+              ],
+              "correct": 12,
+              "accepted": false
+            }
+          ],
+          "correct": 16,
+          "n": 60,
+          "example_error": {
+            "raw": "Dyzsr-._Map33+opt@post.test",
+            "got": "dyzsr-.map33",
+            "want": "dyzsr.map33"
+          }
+        },
+        "search": {
+          "selected": [
+            "drop_domain",
+            "trim",
+            "underscore_to_dot",
+            "lower",
+            "collapse_dots"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "drop_domain",
+                "trim",
+                "underscore_to_dot",
+                "lower"
+              ],
+              "correct": 4,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "drop_domain",
+                "trim",
+                "underscore_to_dot",
+                "lower",
+                "collapse_dots"
+              ],
+              "correct": 6,
+              "accepted": true
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.024372000014409423,
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Dyzsr-._Map33+opt@post.test",
+            "got": "dyzsr-.map33+opt",
+            "want": "dyzsr.map33"
+          }
+        },
+        "hybrid": {
+          "selected": [
+            "lower",
+            "drop_domain",
+            "drop_tag",
+            "underscore_to_dot",
+            "collapse_dots",
+            "squeeze_spaces"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "lower",
+                "drop_domain",
+                "drop_tag",
+                "underscore_to_dot",
+                "collapse_dots",
+                "squeeze_spaces"
+              ],
+              "correct": 12,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "lower",
+                "drop_domain",
+                "drop_tag",
+                "underscore_to_dot",
+                "collapse_dots",
+                "squeeze_spaces"
+              ],
+              "correct": 12,
+              "accepted": false
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.013251625001430511,
+          "correct": 16,
+          "n": 60,
+          "example_error": {
+            "raw": "Dyzsr-._Map33+opt@post.test",
+            "got": "dyzsr-.map33",
+            "want": "dyzsr.map33"
+          }
+        }
+      },
+      "data_sha256": "ff5ae1920aa1b19b91ed0048916ed1257cbce74ba73a5e618a857c1d196a6f49"
+    },
+    {
+      "task": "mail",
+      "seed": 271,
+      "attempts": [
+        {
+          "plan": [
+            "drop_domain",
+            "drop_tag",
+            "lower",
+            "collapse_dots",
+            "remove_dots",
+            "underscore_to_dot"
+          ],
+          "correct": 3,
+          "accepted": false,
+          "seconds": 2.166873082984239,
+          "tokens": 42,
+          "prompt_tokens": 609
+        },
+        {
+          "plan": [
+            "drop_domain",
+            "drop_tag",
+            "lower",
+            "collapse_dots",
+            "remove_dots",
+            "underscore_to_dot"
+          ],
+          "correct": 3,
+          "accepted": false,
+          "seconds": 2.084780832985416,
+          "tokens": 42,
+          "prompt_tokens": 601
+        }
+      ],
+      "runs": {
+        "fixed": {
+          "selected": [
+            "trim",
+            "lower"
+          ],
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Pdffm-._West0+opt@post.test",
+            "got": "pdffm-._west0+opt@post.test",
+            "want": "pdffm.west0"
+          }
+        },
+        "model": {
+          "selected": [
+            "trim",
+            "lower"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "drop_domain",
+                "drop_tag",
+                "lower",
+                "collapse_dots",
+                "remove_dots",
+                "underscore_to_dot"
+              ],
+              "correct": 3,
+              "accepted": false
+            },
+            {
+              "plan": [
+                "drop_domain",
+                "drop_tag",
+                "lower",
+                "collapse_dots",
+                "remove_dots",
+                "underscore_to_dot"
+              ],
+              "correct": 3,
+              "accepted": false
+            }
+          ],
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Pdffm-._West0+opt@post.test",
+            "got": "pdffm-._west0+opt@post.test",
+            "want": "pdffm.west0"
+          }
+        },
+        "search": {
+          "selected": [
+            "trim",
+            "lower",
+            "drop_domain",
+            "dash_to_dot",
+            "collapse_dots"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "trim",
+                "lower",
+                "drop_domain",
+                "dash_to_dot"
+              ],
+              "correct": 5,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "trim",
+                "lower",
+                "drop_domain",
+                "dash_to_dot",
+                "collapse_dots"
+              ],
+              "correct": 6,
+              "accepted": true
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.02567470900248736,
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Pdffm-._West0+opt@post.test",
+            "got": "pdffm._west0+opt",
+            "want": "pdffm.west0"
+          }
+        },
+        "hybrid": {
+          "selected": [
+            "drop_domain",
+            "dash_to_dot",
+            "lower",
+            "collapse_dots",
+            "remove_spaces",
+            "underscore_to_dot"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "drop_domain",
+                "dash_to_dot",
+                "lower",
+                "collapse_dots",
+                "remove_spaces",
+                "underscore_to_dot"
+              ],
+              "correct": 9,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "drop_domain",
+                "dash_to_dot",
+                "lower",
+                "collapse_dots",
+                "remove_spaces",
+                "underscore_to_dot"
+              ],
+              "correct": 9,
+              "accepted": false
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.014863249962218106,
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Pdffm-._West0+opt@post.test",
+            "got": "pdffm..west0+opt",
+            "want": "pdffm.west0"
+          }
+        }
+      },
+      "data_sha256": "d9176af268213a61ff15ff7ad0efffbdead8d139bb1384a248efebdb362201bf"
+    },
+    {
+      "task": "mail",
+      "seed": 409,
+      "attempts": [
+        {
+          "plan": [
+            "lower",
+            "drop_domain",
+            "drop_tag",
+            "underscore_to_dot",
+            "collapse_dots",
+            "squeeze_spaces"
+          ],
+          "correct": 12,
+          "accepted": true,
+          "seconds": 2.0629725409671664,
+          "tokens": 41,
+          "prompt_tokens": 594
+        },
+        {
+          "plan": [
+            "lower",
+            "drop_domain",
+            "drop_tag",
+            "underscore_to_dot",
+            "collapse_dots",
+            "squeeze_spaces"
+          ],
+          "correct": 12,
+          "accepted": false,
+          "seconds": 1.6158099169842899,
+          "tokens": 41,
+          "prompt_tokens": 458
+        }
+      ],
+      "runs": {
+        "fixed": {
+          "selected": [
+            "trim",
+            "lower"
+          ],
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Xldjl__-West20+opt@post.test",
+            "got": "xldjl__-west20+opt@post.test",
+            "want": "xldjl.west20"
+          }
+        },
+        "model": {
+          "selected": [
+            "lower",
+            "drop_domain",
+            "drop_tag",
+            "underscore_to_dot",
+            "collapse_dots",
+            "squeeze_spaces"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "lower",
+                "drop_domain",
+                "drop_tag",
+                "underscore_to_dot",
+                "collapse_dots",
+                "squeeze_spaces"
+              ],
+              "correct": 12,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "lower",
+                "drop_domain",
+                "drop_tag",
+                "underscore_to_dot",
+                "collapse_dots",
+                "squeeze_spaces"
+              ],
+              "correct": 12,
+              "accepted": false
+            }
+          ],
+          "correct": 23,
+          "n": 60,
+          "example_error": {
+            "raw": "Xldjl__-West20+opt@post.test",
+            "got": "xldjl.-west20",
+            "want": "xldjl.west20"
+          }
+        },
+        "search": {
+          "selected": [
+            "dash_to_dot",
+            "trim",
+            "drop_domain",
+            "collapse_dots",
+            "lower"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "dash_to_dot",
+                "trim",
+                "drop_domain",
+                "lower"
+              ],
+              "correct": 3,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "dash_to_dot",
+                "trim",
+                "drop_domain",
+                "collapse_dots",
+                "lower"
+              ],
+              "correct": 5,
+              "accepted": true
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.017993582994677126,
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Xldjl__-West20+opt@post.test",
+            "got": "xldjl__.west20+opt",
+            "want": "xldjl.west20"
+          }
+        },
+        "hybrid": {
+          "selected": [
+            "lower",
+            "drop_domain",
+            "drop_tag",
+            "underscore_to_dot",
+            "dash_to_dot",
+            "squeeze_spaces"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "lower",
+                "drop_domain",
+                "drop_tag",
+                "underscore_to_dot",
+                "dash_to_dot",
+                "squeeze_spaces"
+              ],
+              "correct": 14,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "lower",
+                "drop_domain",
+                "drop_tag",
+                "underscore_to_dot",
+                "dash_to_dot",
+                "squeeze_spaces"
+              ],
+              "correct": 14,
+              "accepted": false
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.011548500042408705,
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Xldjl__-West20+opt@post.test",
+            "got": "xldjl...west20",
+            "want": "xldjl.west20"
+          }
+        }
+      },
+      "data_sha256": "fe1265cea3b784408fa7657b813a43f397462c28bdd95c0c1ee12bc68344d593"
+    },
+    {
+      "task": "catalog",
+      "seed": 113,
+      "attempts": [
+        {
+          "plan": [
+            "trim",
+            "upper",
+            "drop_domain",
+            "drop_tag",
+            "remove_digits",
+            "collapse_dots"
+          ],
+          "correct": 0,
+          "accepted": false,
+          "seconds": 2.274165792041458,
+          "tokens": 39,
+          "prompt_tokens": 515
+        },
+        {
+          "plan": [
+            "trim",
+            "upper",
+            "drop_domain",
+            "drop_tag",
+            "remove_digits",
+            "collapse_dots"
+          ],
+          "correct": 0,
+          "accepted": false,
+          "seconds": 1.8528377079637721,
+          "tokens": 39,
+          "prompt_tokens": 543
+        }
+      ],
+      "runs": {
+        "fixed": {
+          "selected": [
+            "trim",
+            "lower"
+          ],
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Cmfck _- Lab2",
+            "got": "cmfck _- lab2",
+            "want": "CMFCKLAB2"
+          }
+        },
+        "model": {
+          "selected": [
+            "trim",
+            "lower"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "trim",
+                "upper",
+                "drop_domain",
+                "drop_tag",
+                "remove_digits",
+                "collapse_dots"
+              ],
+              "correct": 0,
+              "accepted": false
+            },
+            {
+              "plan": [
+                "trim",
+                "upper",
+                "drop_domain",
+                "drop_tag",
+                "remove_digits",
+                "collapse_dots"
+              ],
+              "correct": 0,
+              "accepted": false
+            }
+          ],
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Cmfck _- Lab2",
+            "got": "cmfck _- lab2",
+            "want": "CMFCKLAB2"
+          }
+        },
+        "search": {
+          "selected": [
+            "trim",
+            "remove_underscores",
+            "remove_dashes",
+            "upper"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "trim",
+                "remove_underscores",
+                "upper"
+              ],
+              "correct": 9,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "trim",
+                "remove_underscores",
+                "remove_dashes",
+                "upper"
+              ],
+              "correct": 11,
+              "accepted": true
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.007536166929639876,
+          "correct": 24,
+          "n": 60,
+          "example_error": {
+            "raw": "Cmfck _- Lab2",
+            "got": "CMFCK  LAB2",
+            "want": "CMFCKLAB2"
+          }
+        },
+        "hybrid": {
+          "selected": [
+            "trim",
+            "upper",
+            "remove_spaces",
+            "drop_tag",
+            "remove_underscores",
+            "remove_dashes"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "trim",
+                "upper",
+                "drop_domain",
+                "drop_tag",
+                "remove_underscores",
+                "remove_dashes"
+              ],
+              "correct": 11,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "trim",
+                "upper",
+                "remove_spaces",
+                "drop_tag",
+                "remove_underscores",
+                "remove_dashes"
+              ],
+              "correct": 18,
+              "accepted": true
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.008201000047847629,
+          "correct": 60,
+          "n": 60,
+          "example_error": null
+        }
+      },
+      "data_sha256": "a3f865a110ec4eaa4395779739179b947c99c06f7ad8f6d226c5f513c7f96c83"
+    },
+    {
+      "task": "catalog",
+      "seed": 271,
+      "attempts": [
+        {
+          "plan": [
+            "drop_domain",
+            "drop_tag",
+            "remove_dashes",
+            "remove_underscores",
+            "remove_spaces",
+            "upper"
+          ],
+          "correct": 18,
+          "accepted": true,
+          "seconds": 1.9143224579747766,
+          "tokens": 42,
+          "prompt_tokens": 518
+        }
+      ],
+      "runs": {
+        "fixed": {
+          "selected": [
+            "trim",
+            "lower"
+          ],
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Kdwrv_ -West28",
+            "got": "kdwrv_ -west28",
+            "want": "KDWRVWEST28"
+          }
+        },
+        "model": {
+          "selected": [
+            "drop_domain",
+            "drop_tag",
+            "remove_dashes",
+            "remove_underscores",
+            "remove_spaces",
+            "upper"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "drop_domain",
+                "drop_tag",
+                "remove_dashes",
+                "remove_underscores",
+                "remove_spaces",
+                "upper"
+              ],
+              "correct": 18,
+              "accepted": true
+            }
+          ],
+          "correct": 60,
+          "n": 60,
+          "example_error": null
+        },
+        "search": {
+          "selected": [
+            "underscore_to_space",
+            "remove_dashes",
+            "remove_spaces",
+            "upper"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "remove_spaces",
+                "upper"
+              ],
+              "correct": 7,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "underscore_to_space",
+                "remove_dashes",
+                "remove_spaces",
+                "upper"
+              ],
+              "correct": 18,
+              "accepted": true
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.014716000063344836,
+          "correct": 60,
+          "n": 60,
+          "example_error": null
+        },
+        "hybrid": {
+          "selected": [
+            "remove_dashes",
+            "remove_underscores",
+            "remove_spaces",
+            "upper"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "remove_dashes",
+                "remove_underscores",
+                "remove_spaces",
+                "upper"
+              ],
+              "correct": 18,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "remove_dashes",
+                "remove_underscores",
+                "remove_spaces",
+                "upper"
+              ],
+              "correct": 18,
+              "accepted": false
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.007930833962745965,
+          "correct": 60,
+          "n": 60,
+          "example_error": null
+        }
+      },
+      "data_sha256": "2abc5e3569569e4e25567e4944c9b2adb7422355c461f6477ebe696368430f6e"
+    },
+    {
+      "task": "catalog",
+      "seed": 409,
+      "attempts": [
+        {
+          "plan": [
+            "trim",
+            "upper",
+            "drop_domain",
+            "drop_tag",
+            "collapse_dots",
+            "remove_digits"
+          ],
+          "correct": 0,
+          "accepted": false,
+          "seconds": 1.8437497080303729,
+          "tokens": 39,
+          "prompt_tokens": 523
+        },
+        {
+          "plan": [
+            "trim",
+            "upper",
+            "drop_domain",
+            "drop_tag",
+            "remove_digits",
+            "collapse_dots"
+          ],
+          "correct": 0,
+          "accepted": false,
+          "seconds": 1.7619720000075176,
+          "tokens": 39,
+          "prompt_tokens": 543
+        }
+      ],
+      "runs": {
+        "fixed": {
+          "selected": [
+            "trim",
+            "lower"
+          ],
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Lbfqk _- Map90",
+            "got": "lbfqk _- map90",
+            "want": "LBFQKMAP90"
+          }
+        },
+        "model": {
+          "selected": [
+            "trim",
+            "lower"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "trim",
+                "upper",
+                "drop_domain",
+                "drop_tag",
+                "collapse_dots",
+                "remove_digits"
+              ],
+              "correct": 0,
+              "accepted": false
+            },
+            {
+              "plan": [
+                "trim",
+                "upper",
+                "drop_domain",
+                "drop_tag",
+                "remove_digits",
+                "collapse_dots"
+              ],
+              "correct": 0,
+              "accepted": false
+            }
+          ],
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Lbfqk _- Map90",
+            "got": "lbfqk _- map90",
+            "want": "LBFQKMAP90"
+          }
+        },
+        "search": {
+          "selected": [
+            "dash_to_space",
+            "remove_spaces",
+            "upper"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "remove_spaces",
+                "upper"
+              ],
+              "correct": 8,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "dash_to_space",
+                "remove_spaces",
+                "upper"
+              ],
+              "correct": 14,
+              "accepted": true
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.013412832980975509,
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Lbfqk _- Map90",
+            "got": "LBFQK_MAP90",
+            "want": "LBFQKMAP90"
+          }
+        },
+        "hybrid": {
+          "selected": [
+            "underscore_to_space",
+            "upper",
+            "drop_domain",
+            "dash_to_space",
+            "collapse_dots",
+            "remove_spaces"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "trim",
+                "upper",
+                "drop_domain",
+                "dash_to_space",
+                "collapse_dots",
+                "remove_spaces"
+              ],
+              "correct": 14,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "underscore_to_space",
+                "upper",
+                "drop_domain",
+                "dash_to_space",
+                "collapse_dots",
+                "remove_spaces"
+              ],
+              "correct": 18,
+              "accepted": true
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.010656042024493217,
+          "correct": 60,
+          "n": 60,
+          "example_error": null
+        }
+      },
+      "data_sha256": "11109732c04276f6ab19ad2a7bca44425b8a3cc2e699c0d91070adba42a84ab1"
+    },
+    {
+      "task": "slug",
+      "seed": 113,
+      "attempts": [
+        {
+          "plan": [
+            "lower",
+            "drop_domain",
+            "drop_tag",
+            "remove_dashes",
+            "collapse_dots",
+            "space_to_dash"
+          ],
+          "correct": 1,
+          "accepted": false,
+          "seconds": 2.3412516670068726,
+          "tokens": 42,
+          "prompt_tokens": 518
+        },
+        {
+          "plan": [
+            "lower",
+            "drop_domain",
+            "drop_tag",
+            "remove_dashes",
+            "collapse_dots",
+            "space_to_dash"
+          ],
+          "correct": 1,
+          "accepted": false,
+          "seconds": 1.9038542499765754,
+          "tokens": 42,
+          "prompt_tokens": 537
+        }
+      ],
+      "runs": {
+        "fixed": {
+          "selected": [
+            "trim",
+            "lower"
+          ],
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Dyzsr -_Map33 -_Beta",
+            "got": "dyzsr -_map33 -_beta",
+            "want": "dyzsr-map33-beta"
+          }
+        },
+        "model": {
+          "selected": [
+            "trim",
+            "lower"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "lower",
+                "drop_domain",
+                "drop_tag",
+                "remove_dashes",
+                "collapse_dots",
+                "space_to_dash"
+              ],
+              "correct": 1,
+              "accepted": false
+            },
+            {
+              "plan": [
+                "lower",
+                "drop_domain",
+                "drop_tag",
+                "remove_dashes",
+                "collapse_dots",
+                "space_to_dash"
+              ],
+              "correct": 1,
+              "accepted": false
+            }
+          ],
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Dyzsr -_Map33 -_Beta",
+            "got": "dyzsr -_map33 -_beta",
+            "want": "dyzsr-map33-beta"
+          }
+        },
+        "search": {
+          "selected": [
+            "underscore_to_space",
+            "trim",
+            "lower",
+            "space_to_dash",
+            "collapse_dashes"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "trim",
+                "lower",
+                "space_to_dash",
+                "collapse_dashes"
+              ],
+              "correct": 13,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "underscore_to_space",
+                "trim",
+                "lower",
+                "space_to_dash",
+                "collapse_dashes"
+              ],
+              "correct": 18,
+              "accepted": true
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.017441374948248267,
+          "correct": 60,
+          "n": 60,
+          "example_error": null
+        },
+        "hybrid": {
+          "selected": [
+            "trim",
+            "lower",
+            "space_to_dash",
+            "collapse_dashes"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "trim",
+                "lower",
+                "space_to_dash",
+                "collapse_dashes"
+              ],
+              "correct": 13,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "trim",
+                "remove_underscores",
+                "lower",
+                "space_to_dash",
+                "collapse_dashes"
+              ],
+              "correct": 13,
+              "accepted": false
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.006047707982361317,
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Dyzsr -_Map33 -_Beta",
+            "got": "dyzsr-_map33-_beta",
+            "want": "dyzsr-map33-beta"
+          }
+        }
+      },
+      "data_sha256": "a38dbbff80384575277efda23e83656a292610333c59bf46482fff449aa6e461"
+    },
+    {
+      "task": "slug",
+      "seed": 271,
+      "attempts": [
+        {
+          "plan": [
+            "drop_domain",
+            "drop_tag",
+            "lower",
+            "remove_dashes",
+            "collapse_dots",
+            "space_to_dash"
+          ],
+          "correct": 1,
+          "accepted": true,
+          "seconds": 1.8911851659649983,
+          "tokens": 42,
+          "prompt_tokens": 517
+        },
+        {
+          "plan": [
+            "drop_domain",
+            "drop_tag",
+            "lower",
+            "remove_dashes",
+            "collapse_dots",
+            "space_to_dash"
+          ],
+          "correct": 1,
+          "accepted": false,
+          "seconds": 2.0342465420253575,
+          "tokens": 42,
+          "prompt_tokens": 556
+        }
+      ],
+      "runs": {
+        "fixed": {
+          "selected": [
+            "trim",
+            "lower"
+          ],
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Pdffm -_West0 -_Beta",
+            "got": "pdffm -_west0 -_beta",
+            "want": "pdffm-west0-beta"
+          }
+        },
+        "model": {
+          "selected": [
+            "drop_domain",
+            "drop_tag",
+            "lower",
+            "remove_dashes",
+            "collapse_dots",
+            "space_to_dash"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "drop_domain",
+                "drop_tag",
+                "lower",
+                "remove_dashes",
+                "collapse_dots",
+                "space_to_dash"
+              ],
+              "correct": 1,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "drop_domain",
+                "drop_tag",
+                "lower",
+                "remove_dashes",
+                "collapse_dots",
+                "space_to_dash"
+              ],
+              "correct": 1,
+              "accepted": false
+            }
+          ],
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Pdffm -_West0 -_Beta",
+            "got": "pdffm-_west0-_beta",
+            "want": "pdffm-west0-beta"
+          }
+        },
+        "search": {
+          "selected": [
+            "underscore_to_space",
+            "trim",
+            "space_to_dash",
+            "collapse_dashes",
+            "lower"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "trim",
+                "space_to_dash",
+                "collapse_dashes",
+                "lower"
+              ],
+              "correct": 9,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "underscore_to_space",
+                "trim",
+                "space_to_dash",
+                "collapse_dashes",
+                "lower"
+              ],
+              "correct": 18,
+              "accepted": true
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.012972500058822334,
+          "correct": 60,
+          "n": 60,
+          "example_error": null
+        },
+        "hybrid": {
+          "selected": [
+            "underscore_to_space",
+            "dash_to_space",
+            "lower",
+            "squeeze_spaces",
+            "collapse_dots",
+            "space_to_dash"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "underscore_to_space",
+                "drop_tag",
+                "lower",
+                "squeeze_spaces",
+                "collapse_dots",
+                "space_to_dash"
+              ],
+              "correct": 17,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "underscore_to_space",
+                "dash_to_space",
+                "lower",
+                "squeeze_spaces",
+                "collapse_dots",
+                "space_to_dash"
+              ],
+              "correct": 18,
+              "accepted": true
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.008202124969102442,
+          "correct": 60,
+          "n": 60,
+          "example_error": null
+        }
+      },
+      "data_sha256": "ed85e9c4b14db6486288d5a0e5e51b4e6127a3947288ce0ae1e372189350546f"
+    },
+    {
+      "task": "slug",
+      "seed": 409,
+      "attempts": [
+        {
+          "plan": [
+            "lower",
+            "space_to_dash",
+            "drop_tag",
+            "drop_domain",
+            "collapse_dots",
+            "remove_dashes"
+          ],
+          "correct": 0,
+          "accepted": false,
+          "seconds": 1.9245985839515924,
+          "tokens": 42,
+          "prompt_tokens": 523
+        },
+        {
+          "plan": [
+            "lower",
+            "drop_domain",
+            "drop_tag",
+            "space_to_dash",
+            "collapse_dots",
+            "remove_dashes"
+          ],
+          "correct": 0,
+          "accepted": false,
+          "seconds": 1.9286860829452053,
+          "tokens": 42,
+          "prompt_tokens": 539
+        }
+      ],
+      "runs": {
+        "fixed": {
+          "selected": [
+            "trim",
+            "lower"
+          ],
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Xldjl_ -West20_ -Beta",
+            "got": "xldjl_ -west20_ -beta",
+            "want": "xldjl-west20-beta"
+          }
+        },
+        "model": {
+          "selected": [
+            "trim",
+            "lower"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "lower",
+                "space_to_dash",
+                "drop_tag",
+                "drop_domain",
+                "collapse_dots",
+                "remove_dashes"
+              ],
+              "correct": 0,
+              "accepted": false
+            },
+            {
+              "plan": [
+                "lower",
+                "drop_domain",
+                "drop_tag",
+                "space_to_dash",
+                "collapse_dots",
+                "remove_dashes"
+              ],
+              "correct": 0,
+              "accepted": false
+            }
+          ],
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Xldjl_ -West20_ -Beta",
+            "got": "xldjl_ -west20_ -beta",
+            "want": "xldjl-west20-beta"
+          }
+        },
+        "search": {
+          "selected": [
+            "trim",
+            "lower",
+            "space_to_dash",
+            "collapse_dashes"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "trim",
+                "lower",
+                "space_to_dash",
+                "collapse_dashes"
+              ],
+              "correct": 12,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "trim",
+                "lower",
+                "space_to_dash",
+                "remove_underscores",
+                "collapse_dashes"
+              ],
+              "correct": 12,
+              "accepted": false
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.014857166912406683,
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Xldjl_ -West20_ -Beta",
+            "got": "xldjl_-west20_-beta",
+            "want": "xldjl-west20-beta"
+          }
+        },
+        "hybrid": {
+          "selected": [
+            "trim",
+            "lower",
+            "space_to_dash",
+            "collapse_dashes"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "trim",
+                "lower",
+                "space_to_dash",
+                "collapse_dashes"
+              ],
+              "correct": 12,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "trim",
+                "lower",
+                "space_to_dash",
+                "remove_underscores",
+                "collapse_dashes"
+              ],
+              "correct": 12,
+              "accepted": false
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.006389374961145222,
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "Xldjl_ -West20_ -Beta",
+            "got": "xldjl_-west20_-beta",
+            "want": "xldjl-west20-beta"
+          }
+        }
+      },
+      "data_sha256": "6840cf0a35856f4e2e16a7d5d6857e61cf778d6f49b27f393fe2eb1481606b50"
+    },
+    {
+      "task": "file",
+      "seed": 113,
+      "attempts": [
+        {
+          "plan": [
+            "drop_query",
+            "drop_domain",
+            "drop_tag",
+            "remove_dots",
+            "collapse_dots",
+            "underscore_to_space"
+          ],
+          "correct": 0,
+          "accepted": false,
+          "seconds": 2.681960708927363,
+          "tokens": 43,
+          "prompt_tokens": 605
+        },
+        {
+          "plan": [
+            "drop_query",
+            "drop_domain",
+            "drop_tag",
+            "remove_dots",
+            "collapse_dots",
+            "underscore_to_space"
+          ],
+          "correct": 0,
+          "accepted": false,
+          "seconds": 2.1970054170815274,
+          "tokens": 43,
+          "prompt_tokens": 627
+        }
+      ],
+      "runs": {
+        "fixed": {
+          "selected": [
+            "trim",
+            "lower"
+          ],
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "/Dyzsr/assets/v2/Dyzsr_Map33.jsonl?dl=1.0",
+            "got": "/dyzsr/assets/v2/dyzsr_map33.jsonl?dl=1.0",
+            "want": "dyzsr map33"
+          }
+        },
+        "model": {
+          "selected": [
+            "trim",
+            "lower"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "drop_query",
+                "drop_domain",
+                "drop_tag",
+                "remove_dots",
+                "collapse_dots",
+                "underscore_to_space"
+              ],
+              "correct": 0,
+              "accepted": false
+            },
+            {
+              "plan": [
+                "drop_query",
+                "drop_domain",
+                "drop_tag",
+                "remove_dots",
+                "collapse_dots",
+                "underscore_to_space"
+              ],
+              "correct": 0,
+              "accepted": false
+            }
+          ],
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "/Dyzsr/assets/v2/Dyzsr_Map33.jsonl?dl=1.0",
+            "got": "/dyzsr/assets/v2/dyzsr_map33.jsonl?dl=1.0",
+            "want": "dyzsr map33"
+          }
+        },
+        "search": {
+          "selected": [
+            "trim",
+            "lower"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "basename",
+                "drop_extension",
+                "lower"
+              ],
+              "correct": 0,
+              "accepted": false
+            },
+            {
+              "plan": [
+                "basename",
+                "drop_extension",
+                "lower"
+              ],
+              "correct": 0,
+              "accepted": false
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.03188312496058643,
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "/Dyzsr/assets/v2/Dyzsr_Map33.jsonl?dl=1.0",
+            "got": "/dyzsr/assets/v2/dyzsr_map33.jsonl?dl=1.0",
+            "want": "dyzsr map33"
+          }
+        },
+        "hybrid": {
+          "selected": [
+            "drop_extension",
+            "drop_domain",
+            "basename",
+            "lower",
+            "collapse_dots",
+            "underscore_to_space"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "drop_extension",
+                "drop_domain",
+                "basename",
+                "remove_dots",
+                "collapse_dots",
+                "underscore_to_space"
+              ],
+              "correct": 0,
+              "accepted": false
+            },
+            {
+              "plan": [
+                "drop_extension",
+                "drop_domain",
+                "basename",
+                "lower",
+                "collapse_dots",
+                "underscore_to_space"
+              ],
+              "correct": 18,
+              "accepted": true
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.025453584035858512,
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "/Dyzsr/assets/v2/Dyzsr_Map33.jsonl?dl=1.0",
+            "got": "dyzsr map33.jsonl?dl=1",
+            "want": "dyzsr map33"
+          }
+        }
+      },
+      "data_sha256": "08316539ba1b0dde8f3299ddc4dc9d5fd185637057b391f481624efc43d9b49d"
+    },
+    {
+      "task": "file",
+      "seed": 271,
+      "attempts": [
+        {
+          "plan": [
+            "drop_domain",
+            "drop_tag",
+            "remove_dots",
+            "drop_extension",
+            "lower",
+            "underscore_to_space"
+          ],
+          "correct": 0,
+          "accepted": false,
+          "seconds": 2.0657005000393838,
+          "tokens": 41,
+          "prompt_tokens": 601
+        },
+        {
+          "plan": [
+            "drop_query",
+            "drop_extension",
+            "drop_domain",
+            "drop_tag",
+            "collapse_dots",
+            "lower"
+          ],
+          "correct": 0,
+          "accepted": false,
+          "seconds": 2.1351470419904217,
+          "tokens": 40,
+          "prompt_tokens": 616
+        }
+      ],
+      "runs": {
+        "fixed": {
+          "selected": [
+            "trim",
+            "lower"
+          ],
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "/Pdffm/assets/v2/Pdffm_West0.jsonl?dl=1.0",
+            "got": "/pdffm/assets/v2/pdffm_west0.jsonl?dl=1.0",
+            "want": "pdffm west0"
+          }
+        },
+        "model": {
+          "selected": [
+            "trim",
+            "lower"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "drop_domain",
+                "drop_tag",
+                "remove_dots",
+                "drop_extension",
+                "lower",
+                "underscore_to_space"
+              ],
+              "correct": 0,
+              "accepted": false
+            },
+            {
+              "plan": [
+                "drop_query",
+                "drop_extension",
+                "drop_domain",
+                "drop_tag",
+                "collapse_dots",
+                "lower"
+              ],
+              "correct": 0,
+              "accepted": false
+            }
+          ],
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "/Pdffm/assets/v2/Pdffm_West0.jsonl?dl=1.0",
+            "got": "/pdffm/assets/v2/pdffm_west0.jsonl?dl=1.0",
+            "want": "pdffm west0"
+          }
+        },
+        "search": {
+          "selected": [
+            "basename",
+            "drop_extension",
+            "lower",
+            "underscore_to_space"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "basename",
+                "drop_extension",
+                "lower"
+              ],
+              "correct": 0,
+              "accepted": false
+            },
+            {
+              "plan": [
+                "basename",
+                "drop_extension",
+                "lower",
+                "underscore_to_space"
+              ],
+              "correct": 18,
+              "accepted": true
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.03560887509956956,
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "/Pdffm/assets/v2/Pdffm_West0.jsonl?dl=1.0",
+            "got": "pdffm west0.jsonl?dl=1",
+            "want": "pdffm west0"
+          }
+        },
+        "hybrid": {
+          "selected": [
+            "drop_query",
+            "drop_extension",
+            "drop_domain",
+            "basename",
+            "underscore_to_space",
+            "lower"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "drop_query",
+                "drop_extension",
+                "drop_domain",
+                "basename",
+                "underscore_to_space",
+                "lower"
+              ],
+              "correct": 18,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "drop_query",
+                "drop_extension",
+                "basename",
+                "underscore_to_space",
+                "lower"
+              ],
+              "correct": 18,
+              "accepted": false
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.016710874973796308,
+          "correct": 60,
+          "n": 60,
+          "example_error": null
+        }
+      },
+      "data_sha256": "668ed8c58e7e840d194d53689eaa74d8e184760678ee5561fe320d6b32e4c7ef"
+    },
+    {
+      "task": "file",
+      "seed": 409,
+      "attempts": [
+        {
+          "plan": [
+            "drop_domain",
+            "drop_tag",
+            "remove_dots",
+            "drop_extension",
+            "remove_spaces",
+            "underscore_to_space"
+          ],
+          "correct": 0,
+          "accepted": false,
+          "seconds": 2.1795365839498118,
+          "tokens": 42,
+          "prompt_tokens": 622
+        },
+        {
+          "plan": [
+            "drop_query",
+            "drop_extension",
+            "basename",
+            "lower",
+            "drop_domain",
+            "drop_tag"
+          ],
+          "correct": 0,
+          "accepted": false,
+          "seconds": 2.0074971669819206,
+          "tokens": 38,
+          "prompt_tokens": 635
+        }
+      ],
+      "runs": {
+        "fixed": {
+          "selected": [
+            "trim",
+            "lower"
+          ],
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "/Xldjl/assets/v2/Xldjl_West20.tar?dl=1.0",
+            "got": "/xldjl/assets/v2/xldjl_west20.tar?dl=1.0",
+            "want": "xldjl west20"
+          }
+        },
+        "model": {
+          "selected": [
+            "trim",
+            "lower"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "drop_domain",
+                "drop_tag",
+                "remove_dots",
+                "drop_extension",
+                "remove_spaces",
+                "underscore_to_space"
+              ],
+              "correct": 0,
+              "accepted": false
+            },
+            {
+              "plan": [
+                "drop_query",
+                "drop_extension",
+                "basename",
+                "lower",
+                "drop_domain",
+                "drop_tag"
+              ],
+              "correct": 0,
+              "accepted": false
+            }
+          ],
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "/Xldjl/assets/v2/Xldjl_West20.tar?dl=1.0",
+            "got": "/xldjl/assets/v2/xldjl_west20.tar?dl=1.0",
+            "want": "xldjl west20"
+          }
+        },
+        "search": {
+          "selected": [
+            "basename",
+            "underscore_to_space",
+            "drop_extension",
+            "lower"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "basename",
+                "drop_extension",
+                "lower"
+              ],
+              "correct": 0,
+              "accepted": false
+            },
+            {
+              "plan": [
+                "basename",
+                "underscore_to_space",
+                "drop_extension",
+                "lower"
+              ],
+              "correct": 18,
+              "accepted": true
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.03487683297134936,
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "/Xldjl/assets/v2/Xldjl_West20.tar?dl=1.0",
+            "got": "xldjl west20.tar?dl=1",
+            "want": "xldjl west20"
+          }
+        },
+        "hybrid": {
+          "selected": [
+            "underscore_to_space",
+            "drop_extension",
+            "basename",
+            "lower",
+            "drop_domain"
+          ],
+          "audit": [
+            {
+              "plan": [
+                "underscore_to_space",
+                "drop_extension",
+                "basename",
+                "lower",
+                "drop_domain"
+              ],
+              "correct": 18,
+              "accepted": true
+            },
+            {
+              "plan": [
+                "underscore_to_space",
+                "drop_extension",
+                "basename",
+                "lower",
+                "drop_domain"
+              ],
+              "correct": 18,
+              "accepted": false
+            }
+          ],
+          "evaluations": 256,
+          "seconds": 0.01336758304387331,
+          "correct": 0,
+          "n": 60,
+          "example_error": {
+            "raw": "/Xldjl/assets/v2/Xldjl_West20.tar?dl=1.0",
+            "got": "xldjl west20.tar?dl=1",
+            "want": "xldjl west20"
+          }
+        }
+      },
+      "data_sha256": "6abefe75b3ba94851684253ecb14b157045d88d5b7124d467c40c68f2b94e7e5"
+    }
+  ],
+  "correct": {
+    "fixed": 0,
+    "model": 99,
+    "search": 204,
+    "hybrid": 316
+  }
+}
