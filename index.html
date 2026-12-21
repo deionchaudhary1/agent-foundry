@@ -1,8 +1,114 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Agent Foundry · Evaluation</title>
 <style>
 *{box-sizing:border-box}body{max-width:935px;margin:0 auto;padding:32px 5% 80px;background:#11151c;color:#f6f5f2;font:16px/1.55 system-ui}header,small{font:600 14px monospace;color:#8de2cd;letter-spacing:1px}h1{font-size:clamp(34px,6vw,55px);line-height:1.12;letter-spacing:-1.7px;margin:26px 0 8px}p{color:#bac4d1}section{padding:18px 0;border-top:1px solid #3e4653}h2{margin:0;font-size:24px}article{background:#212734;padding:22px;border-radius:16px;margin:30px 0}label{display:flex;gap:10px;justify-content:space-between;align-items:center;font-variant-numeric:tabular-nums}progress{width:100%;height:17px;accent-color:#84dec6;margin:6px 0 14px}details{border-top:1px solid #3e4653;padding:12px 0}summary{cursor:pointer;color:#a9c9ff}summary:hover{text-decoration:underline}code{white-space:pre-wrap;overflow-wrap:anywhere;color:#9ce9c6}h3{font-size:16px;margin-bottom:4px}details p{margin-bottom:4px}a{color:#a9c9ff}
+.table-wrap{overflow:auto}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}
+caption{text-align:left;color:#bac4d1}th,td{padding:9px;text-align:right;border-bottom:1px solid #3e4653}th:first-child{text-align:left}tbody tr:last-child{color:#8de2cd;font-weight:700}
 </style><header>AGENT FOUNDRY / 01</header><h1>Does a model help search?</h1>
-<p>Exact matches on new input formats · Four tasks · Three seeds · Llama 3.1 8B</p><article>
+<p>Local Llama 3.1 8B · Program search · Format generalization</p>
+<section id="budget"><small>EXPANDED STUDY / 10 FAMILIES</small>
+<h2>How much does the starting program matter?</h2>
+<p>10,000 synthetic tests across five new seeds. Each family contributes 1,000 tests. The random control matches the number and lengths of model proposals. All three searches score the same number of distinct training programs within each comparison.</p>
+<div class="table-wrap"><table><caption>Held-out exact matches</caption><thead><tr><th>Task</th>
+<th>Search<br>64</th>
+<th>Random<br>64</th>
+<th>Hybrid<br>64</th>
+<th>Search<br>256</th>
+<th>Random<br>256</th>
+<th>Hybrid<br>256</th>
+</tr></thead><tbody>
+<tr><th scope="row">Mail</th>
+<td>0.0%</td>
+<td>0.0%</td>
+<td>12.5%</td>
+<td>7.2%</td>
+<td>7.2%</td>
+<td>6.5%</td>
+</tr>
+<tr><th scope="row">Catalog</th>
+<td>0.0%</td>
+<td>0.0%</td>
+<td>100.0%</td>
+<td>26.8%</td>
+<td>87.4%</td>
+<td>100.0%</td>
+</tr>
+<tr><th scope="row">Slug</th>
+<td>0.0%</td>
+<td>0.0%</td>
+<td>0.0%</td>
+<td>60.0%</td>
+<td>73.2%</td>
+<td>40.0%</td>
+</tr>
+<tr><th scope="row">File</th>
+<td>0.0%</td>
+<td>0.0%</td>
+<td>0.0%</td>
+<td>0.0%</td>
+<td>0.0%</td>
+<td>0.0%</td>
+</tr>
+<tr><th scope="row">Handle</th>
+<td>0.0%</td>
+<td>0.0%</td>
+<td>20.0%</td>
+<td>0.0%</td>
+<td>100.0%</td>
+<td>80.0%</td>
+</tr>
+<tr><th scope="row">Package</th>
+<td>0.0%</td>
+<td>0.0%</td>
+<td>40.0%</td>
+<td>60.0%</td>
+<td>40.0%</td>
+<td>60.0%</td>
+</tr>
+<tr><th scope="row">Region</th>
+<td>0.0%</td>
+<td>0.0%</td>
+<td>86.7%</td>
+<td>0.0%</td>
+<td>80.0%</td>
+<td>100.0%</td>
+</tr>
+<tr><th scope="row">Route</th>
+<td>0.0%</td>
+<td>20.0%</td>
+<td>60.0%</td>
+<td>0.0%</td>
+<td>0.0%</td>
+<td>20.0%</td>
+</tr>
+<tr><th scope="row">Title</th>
+<td>0.0%</td>
+<td>0.0%</td>
+<td>29.7%</td>
+<td>0.0%</td>
+<td>20.0%</td>
+<td>93.4%</td>
+</tr>
+<tr><th scope="row">Document</th>
+<td>0.0%</td>
+<td>0.0%</td>
+<td>40.6%</td>
+<td>0.0%</td>
+<td>40.0%</td>
+<td>100.0%</td>
+</tr>
+<tr><th scope="row">Overall</th>
+<td>0.0%</td>
+<td>2.0%</td>
+<td>39.0%</td>
+<td>15.4%</td>
+<td>44.8%</td>
+<td>60.0%</td>
+</tr>
+</tbody></table></div>
+<p><strong>64 programs</strong> · Hybrid versus search +38.95 percentage points (family bootstrap 95% interval +19.53 to +60.01). 24 wins, 26 ties, 0 losses.</p>
+<p><strong>256 programs</strong> · Hybrid versus search +44.59 percentage points (family bootstrap 95% interval +15.27 to +73.25). 27 wins, 20 ties, 3 losses.</p>
+<p>Both budgets reuse 97 local model calls, 4,024 generated tokens and 208.6 seconds of proposal time. The hybrid uses extra validation feedback. These templates are correlated and only ten families were sampled by the bootstrap. Treat the intervals as exploratory.</p><p><a href="budget-results.json">Inspect all programs and errors</a> · <a href="proposals.jsonl">Model decisions</a></p></section>
+<h2>Original study · Four tasks · Three seeds</h2><article>
 <label for="fixed">Trim + lowercase <b>0/720 · 0.0%</b></label><progress id="fixed" value="0" max="720"></progress>
 <label for="model">Llama proposals <b>99/720 · 13.8%</b></label><progress id="model" value="99" max="720"></progress>
 <label for="search">Search alone <b>204/720 · 28.3%</b></label><progress id="search" value="204" max="720"></progress>

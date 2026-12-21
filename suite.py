@@ -20,10 +20,10 @@ BASE = ["trim", "lower"]
 BUDGET = 256
 
 
-def examples(task, seed):
+def examples(task, seed, test_size=60):
     rng = random.Random(seed)
     groups = []
-    for split, n in enumerate((18, 18, 60)):
+    for split, n in enumerate((18, 18, test_size)):
         data = []
         for i in range(n):
             a = "".join(rng.choices("abcdefghijklmnopqrstuvwxyz", k=5)).capitalize()

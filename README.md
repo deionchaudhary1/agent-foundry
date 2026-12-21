@@ -4,7 +4,38 @@ Agent Foundry learns reusable string transformations from reviewed input/output 
 
 ![Benchmark comparison](preview.png)
 
-## Does adding a model help?
+## Budget study
+
+[Explore the ten-family comparison](index.html#budget) · [All selected programs, validation decisions and first failures](budget-results.json) · [Recorded proposals](proposals.jsonl)
+
+The follow-up uses the original four families plus handles, package identifiers, regions, URL routes, titles and document IDs. Five new seeds each supply 18 training, 18 validation and 200 held-out examples per family. Targets come from clean components. Inputs are unique within each family across seeds and splits. The test formats change separators, path depth, numeric lengths or other combinations. No program or feedback carries between trials.
+
+| Distinct programs per run | Search | Random starts + search | Llama proposals + search |
+|---|---:|---:|---:|
+| 64 | 0.00% | 2.00% | 38.95% |
+| 256 | 15.40% | 44.78% | 59.99% |
+
+At 256 evaluations, model-seeded search beat plain search on 27 task/seed pairs, tied on 20 and lost on three. The mean difference of +44.59 percentage points had a family bootstrap interval of +15.27 to +73.25 points. Random starts alone closed much of that gap. Model starts led random starts by 15.21 points in this run. The fixed trim/lowercase baseline scored zero and model proposals with validation alone scored 20.92%.
+
+The aggregate hides failures. At 256 evaluations every search arm missed all 1,000 filename tests, and random starts beat model starts on handles (1,000 vs 800) and slugs (732 vs 400). The original study below has different tasks and seeds, so the percentages should not be read as a before-and-after comparison.
+
+Both budgets reused the same 97 local Llama 3.1 8B calls (4,024 generated tokens, 208.55 seconds of proposal time in one run). The model revision, split hashes, accepted and rejected plans and reported token counts are recorded in the proposal file. No model weights changed.
+
+Each arm evaluates 64 or 256 distinct training programs. The hybrid starts with all raw model proposals. A control uses the same count and lengths of starting programs, sampling operations without replacement within each program. These choices consume the search budget. Fixed and direct-model baselines are scored separately. Search selection uses only training ranks and two validation checkpoints. Up to two proposal rounds also use validation feedback. A matched search budget does not equalize total compute or validation access.
+
+The 95% percentile intervals resample ten whole families with replacement 10,000 times using seed 441, retaining all seeds and templates in each family. The families are hand-designed and some share operations. Treat these as sensitivity checks on the family mix. Examples sharing one selected workflow are highly correlated. The experiment only measures bounded string programs on synthetic data.
+
+### Reproduce
+
+Run `python3 budget.py` to regenerate every split, verify its hash and validation decisions, repeat search and check the saved scores offline. Run `python3 report.py` to rebuild the browser report. To collect a separate experiment with an already installed local model, use fresh filenames.
+
+```sh
+python3 study.py fresh.jsonl --model llama3.1:8b
+python3 budget.py --proposals fresh.jsonl --output fresh.json --write
+python3 budget.py --proposals fresh.jsonl --output fresh.json
+```
+
+## Earlier four-family study
 
 Open the [offline evaluation](index.html) to inspect decisions, selected workflows and failure examples. Each row below pools three seeds and 180 synthetic test inputs with new formats.
 

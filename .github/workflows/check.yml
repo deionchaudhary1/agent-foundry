@@ -12,5 +12,6 @@ jobs:
           python-version: '3.14'
       - run: python -m unittest
       - run: python suite.py
+      - run: python budget.py
       - run: python report.py
       - run: git diff --exit-code -- index.html
