@@ -1,0 +1,4611 @@
+{
+  "llama3.1:8b": {
+    "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "costs": {
+      "calls": 16,
+      "seconds": 32.41,
+      "prompt_tokens": 7157,
+      "generated_tokens": 654
+    },
+    "totals": {
+      "fixed": 0,
+      "model": 2178,
+      "search_64": 1575,
+      "random_64": 1608,
+      "hybrid_64": 2616,
+      "search_256": 2541,
+      "random_256": 2535,
+      "hybrid_256": 2652,
+      "n": 2700
+    },
+    "by_task": {
+      "label": {
+        "fixed": 0,
+        "model": 528,
+        "search_64": 783,
+        "random_64": 819,
+        "hybrid_64": 858,
+        "search_256": 891,
+        "random_256": 891,
+        "hybrid_256": 894,
+        "n": 900
+      },
+      "compact": {
+        "fixed": 0,
+        "model": 864,
+        "search_64": 0,
+        "random_64": 0,
+        "hybrid_64": 897,
+        "search_256": 858,
+        "random_256": 855,
+        "hybrid_256": 894,
+        "n": 900
+      },
+      "slug": {
+        "fixed": 0,
+        "model": 786,
+        "search_64": 792,
+        "random_64": 789,
+        "hybrid_64": 861,
+        "search_256": 792,
+        "random_256": 789,
+        "hybrid_256": 864,
+        "n": 900
+      }
+    },
+    "results": [
+      {
+        "task": "label",
+        "seed": 19,
+        "runs": {
+          "fixed": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "abidjan"
+            }
+          },
+          "model": {
+            "selected": [
+              "basename",
+              "lower",
+              "drop_extension",
+              "drop_query",
+              "drop_domain",
+              "dash_to_space"
+            ],
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar es salaam"
+            }
+          },
+          "search_64": {
+            "selected": [
+              "basename",
+              "trim",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "trim",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "trim",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar es salaam"
+            }
+          },
+          "random_64": {
+            "selected": [
+              "lower",
+              "drop_extension",
+              "basename",
+              "remove_dashes",
+              "remove_dots",
+              "underscore_to_space"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "lower",
+                  "drop_extension",
+                  "basename",
+                  "remove_dashes",
+                  "remove_dots",
+                  "underscore_to_space"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "lower",
+                  "drop_extension",
+                  "basename",
+                  "remove_dashes",
+                  "remove_dots",
+                  "underscore_to_space"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "portonovo",
+              "want": "porto novo"
+            }
+          },
+          "hybrid_64": {
+            "selected": [
+              "basename",
+              "lower",
+              "drop_extension",
+              "drop_query",
+              "drop_domain",
+              "underscore_to_space"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "drop_extension",
+                  "drop_query",
+                  "drop_domain",
+                  "underscore_to_space"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "drop_extension",
+                  "drop_query",
+                  "drop_domain",
+                  "underscore_to_space"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "porto-novo",
+              "want": "porto novo"
+            }
+          },
+          "search_256": {
+            "selected": [
+              "basename",
+              "lower",
+              "underscore_to_space"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "underscore_to_space"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "underscore_to_space"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "porto-novo",
+              "want": "porto novo"
+            }
+          },
+          "random_256": {
+            "selected": [
+              "lower",
+              "drop_extension",
+              "basename",
+              "remove_dashes",
+              "underscore_to_space"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "lower",
+                  "drop_extension",
+                  "basename",
+                  "remove_dashes",
+                  "underscore_to_space"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "lower",
+                  "drop_extension",
+                  "basename",
+                  "underscore_to_space"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "portonovo",
+              "want": "porto novo"
+            }
+          },
+          "hybrid_256": {
+            "selected": [
+              "basename",
+              "lower",
+              "drop_extension",
+              "drop_query",
+              "underscore_to_space"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "drop_extension",
+                  "drop_query",
+                  "underscore_to_space"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "drop_extension",
+                  "underscore_to_space"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "porto-novo",
+              "want": "porto novo"
+            }
+          }
+        }
+      },
+      {
+        "task": "label",
+        "seed": 43,
+        "runs": {
+          "fixed": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "abidjan"
+            }
+          },
+          "model": {
+            "selected": [
+              "basename",
+              "lower",
+              "drop_extension",
+              "drop_query",
+              "collapse_dots",
+              "dash_to_space"
+            ],
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar es salaam"
+            }
+          },
+          "search_64": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar es salaam"
+            }
+          },
+          "random_64": {
+            "selected": [
+              "collapse_dashes",
+              "remove_dashes",
+              "basename",
+              "lower",
+              "drop_extension",
+              "squeeze_spaces"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "collapse_dashes",
+                  "remove_dashes",
+                  "basename",
+                  "lower",
+                  "drop_extension",
+                  "squeeze_spaces"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "collapse_dashes",
+                  "remove_dashes",
+                  "basename",
+                  "lower",
+                  "drop_extension",
+                  "squeeze_spaces"
+                ],
+                "correct": 16,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar es salaam"
+            }
+          },
+          "hybrid_64": {
+            "selected": [
+              "basename",
+              "lower",
+              "underscore_to_space",
+              "drop_query",
+              "collapse_dots",
+              "dash_to_space"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "underscore_to_space",
+                  "drop_query",
+                  "collapse_dots",
+                  "dash_to_space"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "underscore_to_space",
+                  "drop_query",
+                  "collapse_dots",
+                  "dash_to_space"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          },
+          "search_256": {
+            "selected": [
+              "basename",
+              "lower",
+              "underscore_to_space"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "underscore_to_space"
+                ],
+                "correct": 17,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "underscore_to_space"
+                ],
+                "correct": 17,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "porto-novo",
+              "want": "porto novo"
+            }
+          },
+          "random_256": {
+            "selected": [
+              "collapse_dashes",
+              "remove_dashes",
+              "basename",
+              "lower",
+              "drop_extension",
+              "underscore_to_space"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "collapse_dashes",
+                  "remove_dashes",
+                  "basename",
+                  "lower",
+                  "drop_extension",
+                  "underscore_to_space"
+                ],
+                "correct": 17,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "remove_dashes",
+                  "basename",
+                  "lower",
+                  "drop_extension",
+                  "underscore_to_space"
+                ],
+                "correct": 17,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "portonovo",
+              "want": "porto novo"
+            }
+          },
+          "hybrid_256": {
+            "selected": [
+              "basename",
+              "lower",
+              "underscore_to_space",
+              "collapse_dots",
+              "dash_to_space"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "underscore_to_space",
+                  "collapse_dots",
+                  "dash_to_space"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "underscore_to_space",
+                  "collapse_dots"
+                ],
+                "correct": 17,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          }
+        }
+      },
+      {
+        "task": "label",
+        "seed": 71,
+        "runs": {
+          "fixed": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "abidjan"
+            }
+          },
+          "model": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "abidjan"
+            }
+          },
+          "search_64": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar es salaam"
+            }
+          },
+          "random_64": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar es salaam"
+            }
+          },
+          "hybrid_64": {
+            "selected": [
+              "basename",
+              "drop_extension",
+              "drop_query",
+              "lower",
+              "drop_tag",
+              "collapse_dots"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "drop_extension",
+                  "drop_query",
+                  "lower",
+                  "drop_tag",
+                  "collapse_dots"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "drop_extension",
+                  "drop_query",
+                  "lower",
+                  "drop_tag",
+                  "collapse_dots"
+                ],
+                "correct": 16,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar es salaam"
+            }
+          },
+          "search_256": {
+            "selected": [
+              "basename",
+              "underscore_to_space",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "underscore_to_space",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "underscore_to_space",
+                  "dash_to_space",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "porto-novo",
+              "want": "porto novo"
+            }
+          },
+          "random_256": {
+            "selected": [
+              "basename",
+              "underscore_to_space",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "underscore_to_space",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "underscore_to_space",
+                  "dash_to_space",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "porto-novo",
+              "want": "porto novo"
+            }
+          },
+          "hybrid_256": {
+            "selected": [
+              "basename",
+              "drop_extension",
+              "drop_query",
+              "lower",
+              "underscore_to_space",
+              "collapse_dots"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "drop_extension",
+                  "drop_query",
+                  "lower",
+                  "underscore_to_space",
+                  "collapse_dots"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "drop_extension",
+                  "dash_to_space",
+                  "lower",
+                  "underscore_to_space",
+                  "collapse_dots"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "porto-novo",
+              "want": "porto novo"
+            }
+          }
+        }
+      },
+      {
+        "task": "compact",
+        "seed": 19,
+        "runs": {
+          "fixed": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "ABIDJAN"
+            }
+          },
+          "model": {
+            "selected": [
+              "basename",
+              "drop_extension",
+              "drop_query",
+              "remove_dashes",
+              "remove_underscores",
+              "upper"
+            ],
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          },
+          "search_64": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "trim",
+                  "basename"
+                ],
+                "correct": 0,
+                "accepted": false
+              },
+              {
+                "plan": [
+                  "trim",
+                  "basename"
+                ],
+                "correct": 0,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "ABIDJAN"
+            }
+          },
+          "random_64": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "trim",
+                  "basename"
+                ],
+                "correct": 0,
+                "accepted": false
+              },
+              {
+                "plan": [
+                  "trim",
+                  "basename"
+                ],
+                "correct": 0,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "ABIDJAN"
+            }
+          },
+          "hybrid_64": {
+            "selected": [
+              "basename",
+              "drop_query",
+              "remove_dashes",
+              "remove_underscores",
+              "upper"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "drop_query",
+                  "remove_dashes",
+                  "remove_underscores",
+                  "upper"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "drop_query",
+                  "remove_dashes",
+                  "remove_underscores",
+                  "upper"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          },
+          "search_256": {
+            "selected": [
+              "upper",
+              "basename"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "upper",
+                  "basename"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "upper",
+                  "remove_underscores",
+                  "basename"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "DAR_ES_SALAAM",
+              "want": "DARESSALAAM"
+            }
+          },
+          "random_256": {
+            "selected": [
+              "upper",
+              "basename"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "upper",
+                  "basename"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "upper",
+                  "remove_underscores",
+                  "basename"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "DAR_ES_SALAAM",
+              "want": "DARESSALAAM"
+            }
+          },
+          "hybrid_256": {
+            "selected": [
+              "basename",
+              "drop_query",
+              "remove_underscores",
+              "upper"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "drop_query",
+                  "remove_underscores",
+                  "upper"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "drop_query",
+                  "remove_underscores",
+                  "upper"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "PORTO-NOVO",
+              "want": "PORTONOVO"
+            }
+          }
+        }
+      },
+      {
+        "task": "compact",
+        "seed": 43,
+        "runs": {
+          "fixed": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "ABIDJAN"
+            }
+          },
+          "model": {
+            "selected": [
+              "basename",
+              "remove_dashes",
+              "remove_underscores",
+              "collapse_dots",
+              "upper",
+              "drop_domain"
+            ],
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          },
+          "search_64": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "trim",
+                  "basename"
+                ],
+                "correct": 0,
+                "accepted": false
+              },
+              {
+                "plan": [
+                  "trim",
+                  "basename"
+                ],
+                "correct": 0,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "ABIDJAN"
+            }
+          },
+          "random_64": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "trim",
+                  "basename"
+                ],
+                "correct": 0,
+                "accepted": false
+              },
+              {
+                "plan": [
+                  "trim",
+                  "basename"
+                ],
+                "correct": 0,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "ABIDJAN"
+            }
+          },
+          "hybrid_64": {
+            "selected": [
+              "basename",
+              "remove_underscores",
+              "collapse_dots",
+              "upper",
+              "drop_domain"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "remove_underscores",
+                  "collapse_dots",
+                  "upper",
+                  "drop_domain"
+                ],
+                "correct": 17,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "remove_underscores",
+                  "collapse_dots",
+                  "upper",
+                  "drop_domain"
+                ],
+                "correct": 17,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "PORTO-NOVO",
+              "want": "PORTONOVO"
+            }
+          },
+          "search_256": {
+            "selected": [
+              "upper",
+              "remove_underscores",
+              "basename"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "upper",
+                  "basename"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "upper",
+                  "remove_underscores",
+                  "basename"
+                ],
+                "correct": 17,
+                "accepted": true
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "PORTO-NOVO",
+              "want": "PORTONOVO"
+            }
+          },
+          "random_256": {
+            "selected": [
+              "upper",
+              "remove_underscores",
+              "basename"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "upper",
+                  "basename"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "upper",
+                  "remove_underscores",
+                  "basename"
+                ],
+                "correct": 17,
+                "accepted": true
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "PORTO-NOVO",
+              "want": "PORTONOVO"
+            }
+          },
+          "hybrid_256": {
+            "selected": [
+              "basename",
+              "remove_underscores",
+              "collapse_dots",
+              "upper"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "remove_underscores",
+                  "collapse_dots",
+                  "upper"
+                ],
+                "correct": 17,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "remove_underscores",
+                  "collapse_dots",
+                  "upper"
+                ],
+                "correct": 17,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "PORTO-NOVO",
+              "want": "PORTONOVO"
+            }
+          }
+        }
+      },
+      {
+        "task": "compact",
+        "seed": 71,
+        "runs": {
+          "fixed": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "ABIDJAN"
+            }
+          },
+          "model": {
+            "selected": [
+              "basename",
+              "drop_extension",
+              "drop_domain",
+              "drop_tag",
+              "remove_dashes",
+              "upper"
+            ],
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "DAR_ES_SALAAM",
+              "want": "DARESSALAAM"
+            }
+          },
+          "search_64": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "trim",
+                  "basename"
+                ],
+                "correct": 0,
+                "accepted": false
+              },
+              {
+                "plan": [
+                  "trim",
+                  "basename"
+                ],
+                "correct": 0,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "ABIDJAN"
+            }
+          },
+          "random_64": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "drop_extension",
+                  "trim",
+                  "space_to_dash",
+                  "drop_tag",
+                  "remove_dots"
+                ],
+                "correct": 0,
+                "accepted": false
+              },
+              {
+                "plan": [
+                  "basename",
+                  "drop_extension",
+                  "trim",
+                  "space_to_dash",
+                  "drop_tag",
+                  "remove_dots"
+                ],
+                "correct": 0,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "ABIDJAN"
+            }
+          },
+          "hybrid_64": {
+            "selected": [
+              "basename",
+              "drop_extension",
+              "drop_domain",
+              "remove_underscores",
+              "remove_dashes",
+              "upper"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "drop_extension",
+                  "drop_domain",
+                  "remove_underscores",
+                  "remove_dashes",
+                  "upper"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "drop_extension",
+                  "drop_domain",
+                  "remove_underscores",
+                  "remove_dashes",
+                  "upper"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          },
+          "search_256": {
+            "selected": [
+              "remove_underscores",
+              "remove_dashes",
+              "upper",
+              "basename"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "upper",
+                  "basename"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "remove_underscores",
+                  "remove_dashes",
+                  "upper",
+                  "basename"
+                ],
+                "correct": 18,
+                "accepted": true
+              }
+            ],
+            "evaluations": 256,
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          },
+          "random_256": {
+            "selected": [
+              "basename",
+              "drop_extension",
+              "trim",
+              "space_to_dash",
+              "remove_underscores",
+              "upper"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "drop_extension",
+                  "trim",
+                  "space_to_dash",
+                  "drop_tag",
+                  "upper"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "drop_extension",
+                  "trim",
+                  "space_to_dash",
+                  "remove_underscores",
+                  "upper"
+                ],
+                "correct": 18,
+                "accepted": true
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "PORTO-NOVO",
+              "want": "PORTONOVO"
+            }
+          },
+          "hybrid_256": {
+            "selected": [
+              "basename",
+              "drop_extension",
+              "remove_underscores",
+              "remove_dashes",
+              "upper"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "drop_extension",
+                  "remove_underscores",
+                  "remove_dashes",
+                  "upper"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "drop_extension",
+                  "remove_underscores",
+                  "remove_dashes",
+                  "upper"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          }
+        }
+      },
+      {
+        "task": "slug",
+        "seed": 19,
+        "runs": {
+          "fixed": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "abidjan"
+            }
+          },
+          "model": {
+            "selected": [
+              "basename",
+              "lower",
+              "remove_dashes",
+              "remove_underscores",
+              "collapse_dots",
+              "squeeze_spaces"
+            ],
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "daressalaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "search_64": {
+            "selected": [
+              "basename",
+              "trim",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "trim",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "trim",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "random_64": {
+            "selected": [
+              "basename",
+              "trim",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "trim",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "trim",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "hybrid_64": {
+            "selected": [
+              "basename",
+              "lower",
+              "remove_underscores",
+              "collapse_dots",
+              "squeeze_spaces"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "remove_underscores",
+                  "collapse_dots",
+                  "squeeze_spaces"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "remove_underscores",
+                  "collapse_dots",
+                  "squeeze_spaces"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "daressalaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "search_256": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "random_256": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "hybrid_256": {
+            "selected": [
+              "basename",
+              "lower",
+              "collapse_dots",
+              "squeeze_spaces"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "collapse_dots",
+                  "squeeze_spaces"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "collapse_dots",
+                  "squeeze_spaces"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          }
+        }
+      },
+      {
+        "task": "slug",
+        "seed": 43,
+        "runs": {
+          "fixed": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "abidjan"
+            }
+          },
+          "model": {
+            "selected": [
+              "basename",
+              "lower",
+              "remove_underscores",
+              "collapse_dots",
+              "drop_domain",
+              "space_to_dash"
+            ],
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "daressalaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "search_64": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 17,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 17,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "random_64": {
+            "selected": [
+              "collapse_dashes",
+              "remove_dashes",
+              "basename",
+              "lower",
+              "drop_extension",
+              "squeeze_spaces"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "collapse_dashes",
+                  "remove_dashes",
+                  "basename",
+                  "lower",
+                  "drop_extension",
+                  "squeeze_spaces"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "collapse_dashes",
+                  "remove_dashes",
+                  "basename",
+                  "lower",
+                  "drop_extension",
+                  "squeeze_spaces"
+                ],
+                "correct": 16,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "hybrid_64": {
+            "selected": [
+              "basename",
+              "lower",
+              "underscore_to_space",
+              "collapse_dots",
+              "drop_domain",
+              "space_to_dash"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "underscore_to_space",
+                  "collapse_dots",
+                  "drop_domain",
+                  "space_to_dash"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "underscore_to_space",
+                  "collapse_dots",
+                  "drop_domain",
+                  "space_to_dash"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          },
+          "search_256": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 17,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 17,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "random_256": {
+            "selected": [
+              "collapse_dashes",
+              "remove_dashes",
+              "basename",
+              "lower",
+              "drop_extension"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "collapse_dashes",
+                  "remove_dashes",
+                  "basename",
+                  "lower",
+                  "drop_extension"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "collapse_dashes",
+                  "remove_dashes",
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "hybrid_256": {
+            "selected": [
+              "basename",
+              "lower",
+              "underscore_to_space",
+              "drop_domain",
+              "space_to_dash"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "underscore_to_space",
+                  "drop_domain",
+                  "space_to_dash"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "underscore_to_space",
+                  "space_to_dash"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          }
+        }
+      },
+      {
+        "task": "slug",
+        "seed": 71,
+        "runs": {
+          "fixed": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "abidjan"
+            }
+          },
+          "model": {
+            "selected": [
+              "basename",
+              "lower",
+              "remove_dashes",
+              "collapse_dots",
+              "remove_underscores",
+              "space_to_dash"
+            ],
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "daressalaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "search_64": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "random_64": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "hybrid_64": {
+            "selected": [
+              "basename",
+              "lower",
+              "remove_dashes",
+              "underscore_to_space",
+              "remove_underscores",
+              "space_to_dash"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "remove_dashes",
+                  "underscore_to_space",
+                  "remove_underscores",
+                  "space_to_dash"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "remove_dashes",
+                  "underscore_to_space",
+                  "remove_underscores",
+                  "space_to_dash"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "portonovo",
+              "want": "porto-novo"
+            }
+          },
+          "search_256": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "random_256": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "hybrid_256": {
+            "selected": [
+              "basename",
+              "lower",
+              "underscore_to_space",
+              "collapse_dots",
+              "space_to_dash"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "underscore_to_space",
+                  "collapse_dots",
+                  "space_to_dash"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "underscore_to_space",
+                  "space_to_dash"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          }
+        }
+      }
+    ]
+  },
+  "qwen3.5:9b": {
+    "digest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+    "costs": {
+      "calls": 17,
+      "seconds": 33.05,
+      "prompt_tokens": 7846,
+      "generated_tokens": 710
+    },
+    "totals": {
+      "fixed": 0,
+      "model": 2250,
+      "search_64": 1575,
+      "random_64": 1575,
+      "hybrid_64": 2580,
+      "search_256": 2541,
+      "random_256": 2541,
+      "hybrid_256": 2616,
+      "n": 2700
+    },
+    "by_task": {
+      "label": {
+        "fixed": 0,
+        "model": 600,
+        "search_64": 783,
+        "random_64": 786,
+        "hybrid_64": 897,
+        "search_256": 891,
+        "random_256": 894,
+        "hybrid_256": 897,
+        "n": 900
+      },
+      "compact": {
+        "fixed": 0,
+        "model": 861,
+        "search_64": 0,
+        "random_64": 0,
+        "hybrid_64": 894,
+        "search_256": 858,
+        "random_256": 855,
+        "hybrid_256": 894,
+        "n": 900
+      },
+      "slug": {
+        "fixed": 0,
+        "model": 789,
+        "search_64": 792,
+        "random_64": 789,
+        "hybrid_64": 789,
+        "search_256": 792,
+        "random_256": 792,
+        "hybrid_256": 825,
+        "n": 900
+      }
+    },
+    "results": [
+      {
+        "task": "label",
+        "seed": 19,
+        "runs": {
+          "fixed": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "abidjan"
+            }
+          },
+          "model": {
+            "selected": [
+              "trim",
+              "lower",
+              "basename",
+              "underscore_to_space",
+              "dash_to_space",
+              "squeeze_spaces"
+            ],
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          },
+          "search_64": {
+            "selected": [
+              "basename",
+              "trim",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "trim",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "trim",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar es salaam"
+            }
+          },
+          "random_64": {
+            "selected": [
+              "basename",
+              "trim",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "trim",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "trim",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar es salaam"
+            }
+          },
+          "hybrid_64": {
+            "selected": [
+              "trim",
+              "lower",
+              "basename",
+              "underscore_to_space",
+              "squeeze_spaces"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "trim",
+                  "lower",
+                  "basename",
+                  "underscore_to_space",
+                  "squeeze_spaces"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "trim",
+                  "lower",
+                  "basename",
+                  "underscore_to_space",
+                  "squeeze_spaces"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "porto-novo",
+              "want": "porto novo"
+            }
+          },
+          "search_256": {
+            "selected": [
+              "basename",
+              "lower",
+              "underscore_to_space"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "underscore_to_space"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "underscore_to_space"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "porto-novo",
+              "want": "porto novo"
+            }
+          },
+          "random_256": {
+            "selected": [
+              "basename",
+              "lower",
+              "underscore_to_space"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "underscore_to_space"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "underscore_to_space"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "porto-novo",
+              "want": "porto novo"
+            }
+          },
+          "hybrid_256": {
+            "selected": [
+              "lower",
+              "basename",
+              "underscore_to_space",
+              "squeeze_spaces"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "lower",
+                  "basename",
+                  "underscore_to_space",
+                  "squeeze_spaces"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "lower",
+                  "basename",
+                  "underscore_to_space",
+                  "squeeze_spaces"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "porto-novo",
+              "want": "porto novo"
+            }
+          }
+        }
+      },
+      {
+        "task": "label",
+        "seed": 43,
+        "runs": {
+          "fixed": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "abidjan"
+            }
+          },
+          "model": {
+            "selected": [
+              "lower",
+              "drop_domain",
+              "basename",
+              "underscore_to_space",
+              "dash_to_space"
+            ],
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          },
+          "search_64": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar es salaam"
+            }
+          },
+          "random_64": {
+            "selected": [
+              "dash_to_space",
+              "drop_domain",
+              "collapse_dashes",
+              "basename",
+              "lower",
+              "trim"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "dash_to_space",
+                  "drop_domain",
+                  "collapse_dashes",
+                  "basename",
+                  "lower",
+                  "trim"
+                ],
+                "correct": 17,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "dash_to_space",
+                  "drop_domain",
+                  "collapse_dashes",
+                  "basename",
+                  "lower",
+                  "trim"
+                ],
+                "correct": 17,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar es salaam"
+            }
+          },
+          "hybrid_64": {
+            "selected": [
+              "lower",
+              "basename",
+              "underscore_to_space",
+              "dash_to_space"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "lower",
+                  "basename",
+                  "underscore_to_space",
+                  "dash_to_space"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "lower",
+                  "basename",
+                  "underscore_to_space",
+                  "dash_to_space"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          },
+          "search_256": {
+            "selected": [
+              "basename",
+              "lower",
+              "underscore_to_space"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "underscore_to_space"
+                ],
+                "correct": 17,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "underscore_to_space"
+                ],
+                "correct": 17,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "porto-novo",
+              "want": "porto novo"
+            }
+          },
+          "random_256": {
+            "selected": [
+              "dash_to_space",
+              "drop_domain",
+              "collapse_dashes",
+              "underscore_to_space",
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "dash_to_space",
+                  "drop_domain",
+                  "collapse_dashes",
+                  "basename",
+                  "lower"
+                ],
+                "correct": 17,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "dash_to_space",
+                  "drop_domain",
+                  "collapse_dashes",
+                  "underscore_to_space",
+                  "basename",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": true
+              }
+            ],
+            "evaluations": 256,
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          },
+          "hybrid_256": {
+            "selected": [
+              "lower",
+              "basename",
+              "underscore_to_space",
+              "dash_to_space"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "lower",
+                  "basename",
+                  "underscore_to_space",
+                  "dash_to_space"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "lower",
+                  "basename",
+                  "underscore_to_space"
+                ],
+                "correct": 17,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          }
+        }
+      },
+      {
+        "task": "label",
+        "seed": 71,
+        "runs": {
+          "fixed": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "abidjan"
+            }
+          },
+          "model": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "abidjan"
+            }
+          },
+          "search_64": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar es salaam"
+            }
+          },
+          "random_64": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar es salaam"
+            }
+          },
+          "hybrid_64": {
+            "selected": [
+              "basename",
+              "lower",
+              "drop_domain",
+              "underscore_to_space",
+              "dash_to_space"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "drop_domain",
+                  "underscore_to_space",
+                  "dash_to_space"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower",
+                  "drop_domain",
+                  "underscore_to_space",
+                  "dash_to_space"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          },
+          "search_256": {
+            "selected": [
+              "basename",
+              "underscore_to_space",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "underscore_to_space",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "underscore_to_space",
+                  "dash_to_space",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "porto-novo",
+              "want": "porto novo"
+            }
+          },
+          "random_256": {
+            "selected": [
+              "basename",
+              "underscore_to_space",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "underscore_to_space",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "underscore_to_space",
+                  "dash_to_space",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "porto-novo",
+              "want": "porto novo"
+            }
+          },
+          "hybrid_256": {
+            "selected": [
+              "lower",
+              "basename",
+              "underscore_to_space",
+              "dash_to_space"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "lower",
+                  "basename",
+                  "underscore_to_space",
+                  "dash_to_space"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "lower",
+                  "basename",
+                  "underscore_to_space",
+                  "dash_to_space"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          }
+        }
+      },
+      {
+        "task": "compact",
+        "seed": 19,
+        "runs": {
+          "fixed": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "ABIDJAN"
+            }
+          },
+          "model": {
+            "selected": [
+              "basename",
+              "drop_tag",
+              "underscore_to_space",
+              "dash_to_space",
+              "squeeze_spaces",
+              "upper"
+            ],
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "DAR ES SALAAM",
+              "want": "DARESSALAAM"
+            }
+          },
+          "search_64": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "trim",
+                  "basename"
+                ],
+                "correct": 0,
+                "accepted": false
+              },
+              {
+                "plan": [
+                  "trim",
+                  "basename"
+                ],
+                "correct": 0,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "ABIDJAN"
+            }
+          },
+          "random_64": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "dash_to_space",
+                  "drop_extension",
+                  "underscore_to_dot",
+                  "drop_tag",
+                  "space_to_dash"
+                ],
+                "correct": 0,
+                "accepted": false
+              },
+              {
+                "plan": [
+                  "basename",
+                  "dash_to_space",
+                  "drop_extension",
+                  "underscore_to_dot",
+                  "drop_tag",
+                  "space_to_dash"
+                ],
+                "correct": 0,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "ABIDJAN"
+            }
+          },
+          "hybrid_64": {
+            "selected": [
+              "basename",
+              "drop_tag",
+              "remove_underscores",
+              "dash_to_space",
+              "squeeze_spaces",
+              "upper"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "drop_tag",
+                  "remove_underscores",
+                  "dash_to_space",
+                  "squeeze_spaces",
+                  "upper"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "drop_tag",
+                  "remove_underscores",
+                  "dash_to_space",
+                  "squeeze_spaces",
+                  "upper"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "PORTO NOVO",
+              "want": "PORTONOVO"
+            }
+          },
+          "search_256": {
+            "selected": [
+              "upper",
+              "basename"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "upper",
+                  "basename"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "upper",
+                  "remove_underscores",
+                  "basename"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "DAR_ES_SALAAM",
+              "want": "DARESSALAAM"
+            }
+          },
+          "random_256": {
+            "selected": [
+              "basename",
+              "dash_to_space",
+              "drop_extension",
+              "upper",
+              "drop_tag",
+              "space_to_dash"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "dash_to_space",
+                  "drop_extension",
+                  "upper",
+                  "drop_tag",
+                  "space_to_dash"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "remove_underscores",
+                  "drop_extension",
+                  "upper",
+                  "drop_tag",
+                  "space_to_dash"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "DAR_ES_SALAAM",
+              "want": "DARESSALAAM"
+            }
+          },
+          "hybrid_256": {
+            "selected": [
+              "basename",
+              "drop_tag",
+              "remove_underscores",
+              "dash_to_space",
+              "upper"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "drop_tag",
+                  "remove_underscores",
+                  "dash_to_space",
+                  "upper"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "drop_tag",
+                  "remove_underscores",
+                  "upper"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "PORTO NOVO",
+              "want": "PORTONOVO"
+            }
+          }
+        }
+      },
+      {
+        "task": "compact",
+        "seed": 43,
+        "runs": {
+          "fixed": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "ABIDJAN"
+            }
+          },
+          "model": {
+            "selected": [
+              "basename",
+              "upper",
+              "remove_dashes",
+              "remove_underscores"
+            ],
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          },
+          "search_64": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "trim",
+                  "basename"
+                ],
+                "correct": 0,
+                "accepted": false
+              },
+              {
+                "plan": [
+                  "trim",
+                  "basename"
+                ],
+                "correct": 0,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "ABIDJAN"
+            }
+          },
+          "random_64": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "trim",
+                  "basename"
+                ],
+                "correct": 0,
+                "accepted": false
+              },
+              {
+                "plan": [
+                  "trim",
+                  "basename"
+                ],
+                "correct": 0,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "ABIDJAN"
+            }
+          },
+          "hybrid_64": {
+            "selected": [
+              "basename",
+              "upper",
+              "remove_underscores"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "upper",
+                  "remove_underscores"
+                ],
+                "correct": 17,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "upper",
+                  "remove_underscores"
+                ],
+                "correct": 17,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "PORTO-NOVO",
+              "want": "PORTONOVO"
+            }
+          },
+          "search_256": {
+            "selected": [
+              "upper",
+              "remove_underscores",
+              "basename"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "upper",
+                  "basename"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "upper",
+                  "remove_underscores",
+                  "basename"
+                ],
+                "correct": 17,
+                "accepted": true
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "PORTO-NOVO",
+              "want": "PORTONOVO"
+            }
+          },
+          "random_256": {
+            "selected": [
+              "upper",
+              "remove_underscores",
+              "basename"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "upper",
+                  "basename"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "upper",
+                  "remove_underscores",
+                  "basename"
+                ],
+                "correct": 17,
+                "accepted": true
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "PORTO-NOVO",
+              "want": "PORTONOVO"
+            }
+          },
+          "hybrid_256": {
+            "selected": [
+              "basename",
+              "upper",
+              "remove_underscores"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "upper",
+                  "remove_underscores"
+                ],
+                "correct": 17,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "upper",
+                  "remove_underscores"
+                ],
+                "correct": 17,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "PORTO-NOVO",
+              "want": "PORTONOVO"
+            }
+          }
+        }
+      },
+      {
+        "task": "compact",
+        "seed": 71,
+        "runs": {
+          "fixed": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "ABIDJAN"
+            }
+          },
+          "model": {
+            "selected": [
+              "basename",
+              "drop_domain",
+              "remove_dashes",
+              "remove_underscores",
+              "upper"
+            ],
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          },
+          "search_64": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "trim",
+                  "basename"
+                ],
+                "correct": 0,
+                "accepted": false
+              },
+              {
+                "plan": [
+                  "trim",
+                  "basename"
+                ],
+                "correct": 0,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "ABIDJAN"
+            }
+          },
+          "random_64": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "drop_extension",
+                  "trim",
+                  "space_to_dash",
+                  "drop_tag",
+                  "remove_dots"
+                ],
+                "correct": 0,
+                "accepted": false
+              },
+              {
+                "plan": [
+                  "basename",
+                  "drop_extension",
+                  "trim",
+                  "space_to_dash",
+                  "drop_tag",
+                  "remove_dots"
+                ],
+                "correct": 0,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "ABIDJAN"
+            }
+          },
+          "hybrid_64": {
+            "selected": [
+              "basename",
+              "remove_dashes",
+              "remove_underscores",
+              "upper"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "remove_dashes",
+                  "remove_underscores",
+                  "upper"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "remove_dashes",
+                  "remove_underscores",
+                  "upper"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          },
+          "search_256": {
+            "selected": [
+              "remove_underscores",
+              "remove_dashes",
+              "upper",
+              "basename"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "upper",
+                  "basename"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "remove_underscores",
+                  "remove_dashes",
+                  "upper",
+                  "basename"
+                ],
+                "correct": 18,
+                "accepted": true
+              }
+            ],
+            "evaluations": 256,
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          },
+          "random_256": {
+            "selected": [
+              "basename",
+              "drop_extension",
+              "trim",
+              "space_to_dash",
+              "remove_underscores",
+              "upper"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "drop_extension",
+                  "trim",
+                  "space_to_dash",
+                  "drop_tag",
+                  "upper"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "drop_extension",
+                  "trim",
+                  "space_to_dash",
+                  "remove_underscores",
+                  "upper"
+                ],
+                "correct": 18,
+                "accepted": true
+              }
+            ],
+            "evaluations": 256,
+            "correct": 297,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Porto-Novo",
+              "got": "PORTO-NOVO",
+              "want": "PORTONOVO"
+            }
+          },
+          "hybrid_256": {
+            "selected": [
+              "basename",
+              "remove_dashes",
+              "remove_underscores",
+              "upper"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "remove_dashes",
+                  "remove_underscores",
+                  "upper"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "remove_dashes",
+                  "remove_underscores",
+                  "upper"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          }
+        }
+      },
+      {
+        "task": "slug",
+        "seed": 19,
+        "runs": {
+          "fixed": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "abidjan"
+            }
+          },
+          "model": {
+            "selected": [
+              "lower",
+              "basename",
+              "underscore_to_dot",
+              "collapse_dots",
+              "dash_to_space",
+              "squeeze_spaces"
+            ],
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar.es.salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "search_64": {
+            "selected": [
+              "basename",
+              "trim",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "trim",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "trim",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "random_64": {
+            "selected": [
+              "basename",
+              "trim",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "trim",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "trim",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "hybrid_64": {
+            "selected": [
+              "lower",
+              "basename",
+              "collapse_dots",
+              "dash_to_space",
+              "squeeze_spaces"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "lower",
+                  "basename",
+                  "collapse_dots",
+                  "dash_to_space",
+                  "squeeze_spaces"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "lower",
+                  "basename",
+                  "collapse_dots",
+                  "dash_to_space",
+                  "squeeze_spaces"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "search_256": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "random_256": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "hybrid_256": {
+            "selected": [
+              "lower",
+              "basename",
+              "dash_to_space",
+              "squeeze_spaces"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "lower",
+                  "basename",
+                  "dash_to_space",
+                  "squeeze_spaces"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "lower",
+                  "basename",
+                  "dash_to_space",
+                  "squeeze_spaces"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          }
+        }
+      },
+      {
+        "task": "slug",
+        "seed": 43,
+        "runs": {
+          "fixed": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "abidjan"
+            }
+          },
+          "model": {
+            "selected": [
+              "lower",
+              "basename"
+            ],
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "search_64": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 17,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 17,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "random_64": {
+            "selected": [
+              "drop_tag",
+              "collapse_dashes",
+              "dash_to_space",
+              "drop_domain",
+              "lower",
+              "basename"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "drop_tag",
+                  "collapse_dashes",
+                  "dash_to_space",
+                  "drop_domain",
+                  "lower",
+                  "basename"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "drop_tag",
+                  "collapse_dashes",
+                  "dash_to_space",
+                  "drop_domain",
+                  "lower",
+                  "basename"
+                ],
+                "correct": 16,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 261,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "hybrid_64": {
+            "selected": [
+              "lower",
+              "basename"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "lower",
+                  "basename"
+                ],
+                "correct": 17,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "lower",
+                  "basename"
+                ],
+                "correct": 17,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "search_256": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 17,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 17,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "random_256": {
+            "selected": [
+              "drop_tag",
+              "collapse_dashes",
+              "lower",
+              "basename"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "drop_tag",
+                  "collapse_dashes",
+                  "dash_to_space",
+                  "lower",
+                  "basename"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "drop_tag",
+                  "collapse_dashes",
+                  "lower",
+                  "basename"
+                ],
+                "correct": 17,
+                "accepted": true
+              }
+            ],
+            "evaluations": 256,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "hybrid_256": {
+            "selected": [
+              "lower",
+              "underscore_to_space",
+              "basename",
+              "space_to_dash"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "lower",
+                  "underscore_to_space",
+                  "basename",
+                  "space_to_dash"
+                ],
+                "correct": 18,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "lower",
+                  "underscore_to_space",
+                  "basename",
+                  "space_to_dash"
+                ],
+                "correct": 18,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 300,
+            "n": 300,
+            "first_error": null
+          }
+        }
+      },
+      {
+        "task": "slug",
+        "seed": 71,
+        "runs": {
+          "fixed": {
+            "selected": [
+              "trim",
+              "lower"
+            ],
+            "correct": 0,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Abidjan",
+              "got": "africa/abidjan",
+              "want": "abidjan"
+            }
+          },
+          "model": {
+            "selected": [
+              "trim",
+              "lower",
+              "basename"
+            ],
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "search_64": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "random_64": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "hybrid_64": {
+            "selected": [
+              "lower",
+              "basename"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "lower",
+                  "basename"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "lower",
+                  "basename"
+                ],
+                "correct": 16,
+                "accepted": false
+              }
+            ],
+            "evaluations": 64,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "search_256": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "random_256": {
+            "selected": [
+              "basename",
+              "lower"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "basename",
+                  "lower"
+                ],
+                "correct": 16,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          },
+          "hybrid_256": {
+            "selected": [
+              "lower",
+              "basename"
+            ],
+            "audit": [
+              {
+                "plan": [
+                  "lower",
+                  "basename"
+                ],
+                "correct": 16,
+                "accepted": true
+              },
+              {
+                "plan": [
+                  "lower",
+                  "basename"
+                ],
+                "correct": 16,
+                "accepted": false
+              }
+            ],
+            "evaluations": 256,
+            "correct": 264,
+            "n": 300,
+            "first_error": {
+              "raw": "Africa/Dar_es_Salaam",
+              "got": "dar_es_salaam",
+              "want": "dar-es-salaam"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

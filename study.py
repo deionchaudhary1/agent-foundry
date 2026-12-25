@@ -71,7 +71,7 @@ def trials():
             yield task, seed, digest, groups
 
 
-def collect_local(output, model):
+def collect_local(output, model, *, dataset_trials=trials, instructions=FAMILIES):
     with urlopen("http://127.0.0.1:11434/api/tags", timeout=5) as response:
         tags = {m["name"]: m["digest"] for m in json.load(response)["models"]
                 if not m.get("remote_host") and not m.get("remote_model")
@@ -79,10 +79,10 @@ def collect_local(output, model):
     if not tags.get(model):
         raise ValueError("An installed local model is required")
     with output.open("x") as stream:
-        for task, seed, digest, (train, dev, _) in trials():
+        for task, seed, digest, (train, dev, _) in dataset_trials():
             attempts = collect(
                 train, dev, BASE,
-                lambda *args: propose(model, *args, task=FAMILIES[task]), seed,
+                lambda *args: propose(model, *args, task=instructions[task]), seed,
             )
             row = dict(task=task, seed=seed, data_sha256=digest, model=model,
                        digest=tags[model], attempts=attempts)

@@ -28,11 +28,11 @@ def validate_record(record, task, seed, digest, dev):
     return direct, plans
 
 
-def evaluate(records):
+def evaluate(records, *, dataset_trials=None):
     if len({(r["model"], r["digest"]) for r in records}) != 1:
         raise ValueError("Expected one model revision")
     results = []
-    for row, (task, seed, digest, groups) in zip(records, trials(), strict=True):
+    for row, (task, seed, digest, groups) in zip(records, (dataset_trials or trials)(), strict=True):
         train, dev, test = groups
         direct, plans = validate_record(row, task, seed, digest, dev)
         # Collection stops after round one only when the accepted program

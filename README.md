@@ -4,6 +4,24 @@ Agent Foundry learns reusable string transformations from reviewed input/output 
 
 ![Benchmark comparison](preview.png)
 
+## Local models on real time zone names
+
+Qwen led on direct proposals. Llama led after search, largely because it handled more slug cases. The difference depended on the task and seed. For example, on compact names at seed 19, Llama's direct program got all 300 cases right. Search selected a different program that missed three.
+
+| Method | Direct proposals | 64 programs | 256 programs | Proposal time |
+|---|---:|---:|---:|---:|
+| Search alone | — | 58.33% | 94.11% | — |
+| Llama 3.1 8B | 80.67% | 96.89% | 98.22% | 16 calls, 32.41 s |
+| Qwen 3.5 9B | 83.33% | 95.56% | 96.89% | 17 calls, 33.05 s |
+
+Each score counts 2,700 exact matches or misses across **300 unique held-out identifiers** × three tasks × three seeds. These repeated observations are correlated. The [418 input names](zones.txt) come from the sorted, unique third column of the public-domain IANA tzdb 2026f `zone.tab`. The [tasks](zones.py) are constructed string transformations of the last path component into a lowercase display label, an uppercase compact name or a lowercase slug. They do not test timezone rules.
+
+Every split reserves all 25 nested paths for testing along with 275 single-level paths. Each seed draws 18 training and 18 disjoint validation examples from the remaining 118. The models receive instructions and training errors. The validation gate and search budgets match the study below. Each model's proposals are reused across budgets. Proposal time includes local requests and possible model loading, excludes search, and comes from one sequential run with Llama first and Qwen thinking disabled. Both models have a 128-token generation cap per call. Timings and scores have limited scope.
+
+Run `python3 zones.py` to verify the saved trials offline, including split hashes, proposal decisions and selected programs. [Full results with matched random starts](zone-study/results.json) · [Llama requests' outcomes](zone-study/llama3.1.jsonl) · [Qwen requests' outcomes](zone-study/qwen3.5.jsonl)
+
+To run a separate study with both models installed locally in Ollama, use `python3 zones.py --collect fresh-zones` and then `python3 zones.py --replay fresh-zones`. Collection requires a new directory and fresh model outputs can vary.
+
 ## Budget study
 
 [Explore the ten-family comparison](index.html#budget) · [All selected programs, validation decisions and first failures](budget-results.json) · [Recorded proposals](proposals.jsonl)

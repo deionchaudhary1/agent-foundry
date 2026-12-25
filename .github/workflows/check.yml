@@ -13,5 +13,6 @@ jobs:
       - run: python -m unittest
       - run: python suite.py
       - run: python budget.py
+      - run: python zones.py
       - run: python report.py
       - run: git diff --exit-code -- index.html

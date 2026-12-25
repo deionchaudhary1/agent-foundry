@@ -132,6 +132,8 @@ def propose(
         stream=False,
         options=dict(seed=seed, temperature=0.3, num_ctx=4096, num_predict=128),
     )
+    if model.startswith("qwen3.5:"):
+        body["think"] = False
     start = time.perf_counter()
     request = Request(
         "http://127.0.0.1:11434/api/generate",
