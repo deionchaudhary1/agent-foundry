@@ -4,9 +4,11 @@ import argparse
 import csv
 import json
 from pathlib import Path
+import sqlite3
 import sys
 from urllib.request import urlopen
 
+from batch import audit_csv
 from evolve import execute, propose, validate, score
 from search import collect, optimize
 
@@ -47,10 +49,19 @@ def main():
     )
     apply = sub.add_parser("apply")
     apply.add_argument("workflow", type=Path)
+    batch = sub.add_parser("batch", help="Preview or export identifier collisions in a CSV")
+    batch.add_argument("workflow", type=Path)
+    batch.add_argument("csv", type=Path)
+    batch.add_argument("--column", required=True)
+    batch.add_argument("--out", type=Path, help="Write ready and review files to a NEW directory")
     args = parser.parse_args()
     try:
-        if args.mode == "apply":
+        if args.mode in ("apply", "batch"):
             plan = validate(json.loads(args.workflow.read_text())["selected"])
+            if args.mode == "batch":
+                summary = audit_csv(plan, args.csv, args.column, args.out)
+                print(json.dumps(summary))
+                return int(summary["review"] > 0)
             for line in sys.stdin:
                 print(execute(plan, line.rstrip("\r\n")))
             return
@@ -87,9 +98,9 @@ def main():
         with args.out.open("x") as f:
             json.dump(run, f, indent=2)
         print(run["selected"], "validation", run["dev_correct"], "/", len(dev))
-    except (ValueError, OSError, TypeError, KeyError) as exc:
+    except (ValueError, OSError, TypeError, KeyError, csv.Error, sqlite3.Error) as exc:
         parser.error(str(exc))
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

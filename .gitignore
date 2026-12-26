@@ -8,3 +8,4 @@ changes/
 .DS_Store
 .env
 .env.*
+batch-output/

@@ -4,6 +4,26 @@ Agent Foundry learns reusable string transformations from reviewed input/output 
 
 ![Benchmark comparison](preview.png)
 
+## Check a CSV for identifier collisions
+
+A rule that passes validation can still merge distinct identifiers. Run a local preview before exporting a cleaned column. The preview prints counts only. No model calls are needed.
+
+```sh
+python3 fit.py learn example.csv --out demo-run.json
+python3 fit.py batch demo-run.json batch-example.csv --column item
+python3 fit.py batch demo-run.json batch-example.csv --column item --out batch-output
+```
+
+Both batch commands deliberately exit **1** on this example. Two of five rows are ready. The whitespace-only value needs review, as do both ` Desk_27 ` and `desk.27` because they produce the same ID. Repeated copies of an identical input are allowed. The comparison is exact within the supplied file, so include all records that share an ID namespace.
+
+- **0** means every row passed these checks. This does not measure semantic accuracy.
+- **1** means at least one row needs review. With `--out`, inspect `review.csv` alongside `ready.csv`. Each file retains the original columns and order, adding a one-based data record number, proposed value and decision.
+- **2** means invalid input or an operational error. Use a fresh output folder. Only consume a completed export with its final `summary.json`.
+
+Input must be a rectangular UTF-8 CSV with unique, nonempty headers. The names `foundry_record`, `foundry_value` and `foundry_status` are reserved. Treat exports as sensitive data. Original cells are preserved verbatim as values, so import untrusted CSV fields as text in spreadsheet programs.
+
+The [batch processor](batch.py) indexes groups in temporary SQLite storage before writing either output. It needs local scratch space for identifiers and, during export, the original rows. [Run the stress check](benchmark_batch.py) with `python3 benchmark_batch.py`. In a local preview of one million synthetic rows, the last input collided with the first. Both were flagged and 999,998 were ready. The timing excludes fixture creation and CSV export.
+
 ## Local models on real time zone names
 
 Qwen led on direct proposals. Llama led after search, largely because it handled more slug cases. The difference depended on the task and seed. For example, on compact names at seed 19, Llama's direct program got all 300 cases right. Search selected a different program that missed three.
