@@ -43,6 +43,8 @@ def main():
     learn.add_argument("pairs", type=Path)
     learn.add_argument("--out", type=Path, required=True)
     learn.add_argument("--budget", type=int, default=256)
+    learn.add_argument("--reference", action="store_true",
+                       help="Replay every candidate row by row without prefix reuse")
     learn.add_argument("--model", help="Optional exact local Ollama tag")
     learn.add_argument(
         "--task", default="transform the examples according to the demonstrated format"
@@ -87,7 +89,8 @@ def main():
                 113,
             )
         run = optimize(
-            train, dev, base, [a["plan"] for a in attempts], 113, args.budget
+            train, dev, base, [a["plan"] for a in attempts], 113, args.budget,
+            reference=args.reference, profile=True,
         )
         run.update(
             model=args.model,

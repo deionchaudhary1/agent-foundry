@@ -24,6 +24,21 @@ Input must be a rectangular UTF-8 CSV with unique, nonempty headers. The names `
 
 The [batch processor](batch.py) indexes groups in temporary SQLite storage before writing either output. It needs local scratch space for identifiers and, during export, the original rows. [Run the stress check](benchmark_batch.py) with `python3 benchmark_batch.py`. In a local preview of one million synthetic rows, the last input collided with the first. Both were flagged and 999,998 were ready. The timing excludes fixture creation and CSV export.
 
+## How much work does search repeat?
+
+If two candidate programs start with `trim → lower`, search can reuse the transformed training strings. [The evaluator](search.py) validates each complete plan before lookup and runs the remaining tools column by column. Each search has its own least-recently-used prefix cache, capped at 256 columns and 32,768 cached string entries. Larger training sets can disable reuse entirely. String sizes vary and the search frontier still retains distinct output columns. Validation runs separately through the interpreter.
+
+Run `python3 benchmark_search.py` for a paired offline comparison with the original row-by-row interpreter. These are local Python 3.14.7 measurements.
+
+| Candidate budget | Reference tool calls | Optimized tool calls | Median paired speedup |
+| ---: | ---: | ---: | ---: |
+| 256 | 354,564 | 156,420 | 1.35× |
+| 1,024 | 2,083,536 | 1,047,672 | 1.71× |
+
+Each row totals 24 pairs across four tasks, three seeds and both execution orders, with 18 training rows per search. Each timing starts with a cleared edit-distance cache. The benchmark checks the chosen program, both validation decisions and evaluation count for every pair. The speedup is the median of the individual reference/optimized time ratios. It includes reduced validation overhead and column execution. Times depend on the machine and workload. Tool counts cover only training transformations. No model calls are timed.
+
+Use `fit.py learn` with `--reference` to compare your own data. The workflow JSON includes a `training` summary. See the [hands-on comparison](LEARNING.md#4-measure-repeated-work-20-min).
+
 ## Local models on real time zone names
 
 Qwen led on direct proposals. Llama led after search, largely because it handled more slug cases. The difference depended on the task and seed. For example, on compact names at seed 19, Llama's direct program got all 300 cases right. Search selected a different program that missed three.

@@ -11,6 +11,7 @@ jobs:
         with:
           python-version: '3.14'
       - run: python -m unittest
+      - run: python benchmark_search.py
       - run: python benchmark_batch.py
       - run: python suite.py
       - run: python budget.py
