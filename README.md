@@ -133,3 +133,14 @@ Four rounds by default. Twelve synthetic names are split into disjoint groups fo
 The original [pilot](pilot.json) rejected all four proposals. Each removed meaningful digits. The [repair run](repaired.json) accepted one revision and improved from 4/24 to 8/24 test examples. Try a hyphenated name to see a remaining failure. The original pilot predates separate logging of raw and repaired proposals.
 
 These are exploratory results on a shared seed. The repair strategy was developed after observing the first run, so a fresh task family is needed for independent evaluation. The same formats recur across splits. The extra local search also spends more evaluations per proposal. No general agent improvement is established.
+
+## Check multiple files together
+
+Pass several CSV paths after the workflow to audit one shared identifier namespace.
+For a runnable example, follow the [learning path](LEARNING.md). Inputs must each have
+data and identical ordered headers. All rows are staged before classification, so a
+collision discovered in the last file flags earlier members too. Outputs preserve
+input order within each partition. Multi-file exports add `foundry_source` (one-based
+argument position) and restart `foundry_record` per input. Keep the argument order
+for reconciliation. The summary adds `sources` and `cross_file_groups`, the number
+of collision groups spanning inputs. Single-file columns and counters are unchanged.

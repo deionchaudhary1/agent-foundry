@@ -6,7 +6,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from batch import audit_csv
+from batch import audit_csv, audit_files
 
 
 class BatchTests(unittest.TestCase):
@@ -60,6 +60,37 @@ class BatchTests(unittest.TestCase):
                 self.assertEqual(json.loads(run.stdout)["rows"], 2)
             self.assertNotIn("sensitive", run.stdout.lower())
             self.assertEqual(len(list(self.folder.iterdir())), 2)
+
+    def test_shared_namespace_and_source_provenance(self):
+        other = self.folder / "private-name.csv"
+        self.source.write_text('id,note\nA,"multi\nline"\nB,first\nC,local\nc,local\n')
+        other.write_text("id,note\nB,second\n ,missing\na,last\n")
+        plan = self.folder / "plan.json"
+        plan.write_text(json.dumps({"selected": self.plan}))
+        result = subprocess.run([sys.executable, str(Path(__file__).with_name("fit.py")),
+                                 "batch", plan, self.source, other, "--column", "id", "--out", self.out],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertEqual(json.loads(result.stdout), dict(rows=7, ready=2, review=5, blank=1,
+                         sources=2, collision_groups=2, cross_file_groups=1, collision_rows=4))
+        self.assertNotIn(other.name, result.stdout)
+        with (self.out / "review.csv").open(newline="") as stream:
+            records = list(csv.DictReader(stream))
+        self.assertEqual([(r["foundry_source"], r["foundry_record"]) for r in records],
+                         [("1","1"), ("1","3"), ("1","4"), ("2","2"), ("2","3")])
+        self.assertEqual(records[0]["note"], "multi\nline")
+        self.assertEqual(records[-1]["foundry_status"], "collision")
+
+    def test_invalid_last_shard_prevents_any_publication(self):
+        self.source.write_text("id,name\nA,one\n")
+        other = self.folder / "last.csv"
+        for content in ["name,id\ntwo,B", "id,name\n", "id,name\nB", "id,foundry_source\nB,2"]:
+            other.write_text(content)
+            with self.assertRaises(ValueError):
+                audit_files(self.plan, [self.source, other], "id", self.out)
+            self.assertFalse(self.out.exists())
+        with self.assertRaises(ValueError):
+            audit_files(self.plan, [], "id")
 
     def test_late_collision(self):
         with self.source.open("w") as f:
